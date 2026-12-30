@@ -1,0 +1,26 @@
+---
+// The visitor pedals. All motion comes from src/scripts/ride.js and the working drivetrain.
+const { t } = Astro.props; const r = t.ride;
+---
+<section class="ride" id="ride" data-stage="ride" aria-labelledby="ride-h" data-road="52.7" data-tips={JSON.stringify(r.tips)} data-units={JSON.stringify(r.units)}>
+  <div class="ride-pin">
+    <div class="wrap ride-in">
+      <div class="ride-text">
+        <h2 class="big" id="ride-h" data-split>{r.title}</h2>
+        <p class="lead">{r.p}</p>
+        <p class="speedo" aria-hidden="true"><b data-speed>0</b><span>{r.kmh}</span></p>
+        <div class="ride-row">
+          <button class="btn pedal" type="button" data-pedal>{r.pedal}</button>
+          <div class="shifter" role="group" aria-label={r.gear}>
+            <button type="button" data-shift="-1" aria-label={r.easier}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14" /></svg></button>
+            <output data-gear aria-live="polite">52<i>×</i>17</output>
+            <button type="button" data-shift="1" aria-label={r.harder}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14" /></svg></button>
+          </div>
+        </div>
+        <p class="ride-tip" data-tip aria-live="polite">{r.tips.idle}</p>
+        <dl class="ride-facts"><div><dt>{r.cadence}</dt><dd><span data-rpm>0</span> {r.rpm}</dd></div><div><dt>{r.eta}</dt><dd data-eta>–</dd></div></dl>
+        <button class="sound" type="button" data-sound aria-pressed="false">{r.sound}</button>
+      </div>
+    </div>
+  </div>
+</section>

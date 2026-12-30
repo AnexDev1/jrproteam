@@ -1,0 +1,59 @@
+---
+import '../styles/site.css';
+import display from '../fonts/anybody.woff2?url';
+import text from '../fonts/instrument.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/content.js';
+const { t, page, tone = 'light' } = Astro.props;
+const [title, description] = t.meta[page] ?? [t.name, ''];
+const slug = page === 'home' ? '' : page;
+const url = (base) => new URL(`${base}/${slug}`, Astro.site).href;
+const canonical = url(t.base);
+const og = new URL('/og-image.jpg', Astro.site).href;
+const org = {
+  '@context': 'https://schema.org', '@type': 'SportsTeam', '@id': `${Astro.site}#organization`, name: 'JR Pro Cycling Team', alternateName: 'ጄአር ፕሮ ሳይክሊንግ ቡድን', url: Astro.site.href,
+  sport: 'Cycling', logo: new URL('/icon-512.png', Astro.site).href, image: og, email: site.email, telephone: site.phone[0],
+  address: { '@type': 'PostalAddress', addressLocality: 'Dire Dawa', addressCountry: 'ET' },
+  founder: [{ '@type': 'Person', name: 'Jemal Rogora' }, { '@type': 'Person', name: 'Kiya Jemal Rogora' }], sameAs: Object.values(site.social),
+};
+const graph = page === 'home' ? [org, { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: t.lang, mainEntity: t.faq.list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [org];
+---
+<!doctype html>
+<html lang={t.lang} data-page={page}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {page === '404' ? <meta name="robots" content="noindex" /> : <Fragment>
+      <link rel="canonical" href={canonical} />
+      <link rel="alternate" hreflang="en" href={url('')} />
+      <link rel="alternate" hreflang="am" href={url('/am')} />
+      <link rel="alternate" hreflang="x-default" href={url('')} />
+    </Fragment>}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JR Pro Cycling Team" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#a9d3e0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={text} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header t={t} page={page} tone={tone} />
+    <main id="main"><slot /></main>
+    <Footer t={t} />
+    <script>import '../scripts/main.js';</script>
+  </body>
+</html>

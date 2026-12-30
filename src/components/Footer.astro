@@ -1,0 +1,17 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../data/content.js';
+const { t } = Astro.props;
+---
+<footer class="foot">
+  <div class="weave" aria-hidden="true"></div>
+  <div class="wrap foot-in">
+    <Logo class="foot-logo" letters="#48cba2" outline="#fff" />
+    <div class="foot-cols">
+      <ul>{Object.entries(t.nav).map(([k, l]) => <li><a href={`${t.base}/${k}`}>{l}</a></li>)}</ul>
+      <ul>{Object.entries(site.social).map(([k, h]) => <li><a href={h} rel="noopener">{k}</a></li>)}</ul>
+      <ul><li><a href={`mailto:${site.email}`}>{site.email}</a></li><li><a href={`tel:${site.phone[0]}`}>{site.phone[1]}</a></li><li>{t.foot.made}</li></ul>
+    </div>
+    <div class="foot-end"><p>© {new Date().getFullYear()} {t.name}</p><a href="#top">{t.foot.top}</a></div>
+  </div>
+</footer>

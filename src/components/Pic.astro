@@ -1,0 +1,8 @@
+---
+import { Image } from 'astro:assets';
+const all = import.meta.glob('../assets/*.webp', { eager: true });
+const { name, alt = '', sizes = '100vw', eager = false, class: c, widths = [480, 800, 1200], q = 78 } = Astro.props;
+const src = all[`../assets/${name}.webp`].default;
+const w = [...new Set([...widths.filter((x) => x < src.width), Math.min(src.width, Math.max(...widths))])];
+---
+<Image src={src} alt={alt} widths={w} sizes={sizes} quality={q} class={c} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />

@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Pic from '../components/Pic.astro';
+import Kit from '../components/Kit.astro';
+import Sponsor from '../components/Sponsor.astro';
+import End from '../components/End.astro';
+const { t } = Astro.props;
+---
+<Layout t={t} page="partners">
+  <Sponsor t={t} level="h1" />
+  <section class="wear"><div class="wrap"><h2 class="big" data-split>{t.partners.kit}</h2>
+    <div class="wear-grid">{['jersey-back', 'jersey-front', 'kit-shorts', 'socks'].map((n, i) => <div class="shot"><div data-y="-6" style="--y: -6"><Pic name={n} alt={t.partners.shots[i]} sizes="(max-width: 800px) 46vw, 23vw" widths={[480, 800]} /></div></div>)}</div></div></section>
+  <Kit t={t} />
+  <section class="goal"><div class="wrap goal-in"><div><h2 class="big" data-split>{t.goal.title}</h2><p class="lead">{t.goal.p}</p></div><ul class="goal-list">{t.goal.list.map((g) => <li>{g}</li>)}</ul></div></section>
+  <End t={t} />
+  <canvas id="stage" aria-hidden="true"></canvas>
+</Layout>

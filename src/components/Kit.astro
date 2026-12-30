@@ -1,0 +1,17 @@
+---
+// The team jersey in 3D, with every partner findable on it. A photo of the real one stands in where 3D cannot run.
+import Pic from './Pic.astro';
+import { site } from '../data/content.js';
+const { t } = Astro.props; const k = t.partners;
+---
+<section class="kit" data-stage="kit">
+  <div class="kit-pin">
+    <div class="kit-pad only-3d" data-drag></div>
+    <div class="wrap kit-in">
+      <div class="kit-photo"><Pic name="cut-back" alt={k.back} sizes="(max-width: 800px) 92vw, 44vw" widths={[480, 900]} /></div>
+      <div class="kit-text"><h2 class="big" data-split>{k.title}</h2><p class="lead">{k.p}</p>
+        <ul class="names">{site.partners.map(([n, h, id]) => <li><button type="button" class="only-3d" data-spot={id} aria-pressed="false">{n}</button><span class="flat">{n}</span>{h && <a href={h} rel="noopener">{h.replace(/^https?:\/\/(www\.)?|\/$/g, '')}</a>}</li>)}</ul>
+        <p class="kit-hint only-3d">{k.hint}</p></div>
+    </div>
+  </div>
+</section>

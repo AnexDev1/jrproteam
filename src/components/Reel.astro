@@ -1,0 +1,25 @@
+---
+// Full-screen photo pairs. Each pair arrives as two halves from opposite sides, and the word across them joins up.
+import Pic from './Pic.astro';
+const { t } = Astro.props; const r = t.reel;
+const pairs = [
+  { a: ['jersey-front', '50% 55%'], b: ['socks', '55% 60%'], tone: 'sun' },
+  { a: ['rider-climbing', '50% 34%'], b: ['rider-green-hills', '40% 52%'], tone: 'paper' },
+  { a: ['rider-profile', '45% 34%'], b: ['rider-misty-road', '50% 34%'], tone: 'mint' },
+  { a: ['rider-arms-folded', '50% 30%'], b: ['rider-team-passing', '50% 34%'], tone: 'aqua' },
+];
+const n = pairs.length, step = 100 / n, move = step * 0.62; // the rest of each step holds still
+const when = (i) => `--in:${(i * step + (step - move) * 0.55).toFixed(2)}%;--out:${(i * step + (step - move) * 0.55 + move).toFixed(2)}%`;
+---
+<section class="reel" aria-labelledby="reel-h">
+  <h2 class="sr" id="reel-h">{r.title}</h2>
+  <div class="reel-pin">
+    {pairs.map(({ a, b, tone }, i) => <div class={`pair ${tone}`} style={i ? when(i - 1) : ''} data-pair={i || undefined}>
+      {[a, b].map(([name, at], k) => <div class={`half ${k ? 'b' : 'a'}`}><div class="half-photo" style={`--at:${at}`}><Pic name={name} alt={r.alt[i][k]} sizes="(max-width: 800px) 100vw, 50vw" /></div><p class="reel-word" aria-hidden={k ? 'true' : undefined}><span>{r.words[i]}</span></p></div>)}
+    </div>)}
+    <div class="pair final" style={when(n - 1)} data-pair={n}>
+      {[0, 1].map((k) => <div class={`half ${k ? 'b' : 'a'}`} aria-hidden={k ? 'true' : undefined}><div class="half-whole"><Pic name="lineup" alt={k ? '' : r.lineup} sizes="(max-width: 800px) 150vw, 100vw" widths={[800, 1280, 1800]} /></div></div>)}
+      <a class="btn" href={`${t.base}/team`}>{t.riders.a}</a>
+    </div>
+  </div>
+</section>

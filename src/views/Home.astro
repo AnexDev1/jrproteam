@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Kit from '../components/Kit.astro';
+import Reel from '../components/Reel.astro';
+import Pic from '../components/Pic.astro';
+import Sponsor from '../components/Sponsor.astro';
+import Ride from '../components/Ride.astro';
+import End from '../components/End.astro';
+import { site } from '../data/content.js';
+import climb from '../data/climb.json';
+const { t } = Astro.props;
+const at = [[0.13, 0.25], [0.28, 0.375], [0.4, 0.5], [0.545, 0.69], [0.735, 0.86], [0.9, 1.01]];
+const stops = [[0.23, 0.37], [0.42, 0.55], [0.6, 0.72], [0.76, 0.87]];
+// The road's real profile, drawn once as an SVG path.
+const E = climb.road.map((r) => r[2]), lo = 1150, hi = 2500;
+const pts = E.filter((_, i) => i % 7 === 0 || i === E.length - 1).map((e, i, a) => `${((i / (a.length - 1)) * 1000).toFixed(1)} ${(100 - ((e - lo) / (hi - lo)) * 100).toFixed(1)}`);
+const line = `M${pts.join('L')}`;
+const marks = Object.values(climb.marks);
+---
+<Layout t={t} page="home">
+  <section class="hero" data-stage="hero">
+    <div class="hero-back"><h1 class="fit">{t.hero.h1.map((l) => <span class="fit-line"><span>{l}</span></span>)}</h1>
+      <script is:inline>
+        // Stretch each line along the font's width axis until it fills the column exactly.
+        (() => {
+          const lines = [...document.querySelectorAll('.fit-line')], k = { building: [5.062, 0.04992], 'the next': [5.195, 0.05502], generation: [6.833, 0.06898] };
+          const fit = () => lines.forEach((l) => {
+            const m = k[l.textContent.trim().toLowerCase()];
+            if (!m) { // Ethiopic type has no width axis, so size the line instead
+              l.style.fontSize = ''; const px = parseFloat(getComputedStyle(l).fontSize);
+              l.style.fontSize = Math.min(px * l.clientWidth / l.firstElementChild.offsetWidth, innerHeight * 0.32) * 0.99 + 'px'; return;
+            }
+            const r = l.clientWidth / parseFloat(getComputedStyle(l).fontSize);
+            l.firstElementChild.style.fontVariationSettings = `'wdth' ${Math.min(150, Math.max(50, 100 + (r - m[0]) / m[1] - 0.6)).toFixed(1)}`;
+          });
+          fit(); addEventListener('resize', fit); document.fonts.ready.then(fit);
+        })();
+      </script></div>
+    <div class="hero-front"><div class="wrap hero-row">
+      <p class="lead">{t.hero.p}</p>
+      <p class="hero-cta"><a class="btn" href={`${t.base}/partners`}>{t.hero.a}</a><a class="link" href="#climb">{t.hero.b}</a></p>
+    </div></div>
+  </section>
+
+  <section class="build" data-stage="build" data-stops="0.17,0.3,0.48,0.66,0.82,0.94" aria-labelledby="build-h">
+    <div class="pin"><div class="wrap">
+      <div class="beat beat-top" data-a="0.02" data-b="0.19"><h2 class="huge" id="build-h">{t.build.title}</h2><p class="lead">{t.build.p}</p></div>
+      {t.build.stops.map(([part, h, p], i) => <div class="beat beat-side" data-a={stops[i][0]} data-b={stops[i][1]}><h3 class="big">{h}</h3><p class="lead"><b>{part}.</b> {p}</p></div>)}
+      <div class="beat beat-top" data-a="0.905" data-b="0.995"><p class="huge">{t.build.end}</p></div>
+    </div></div>
+  </section>
+
+  <section class="riders">
+    <p class="riders-back" aria-hidden="true" data-y="-22" style="--y: -22">{t.riders.back}</p>
+    <div class="riders-cut" data-y="6" style="--y: 6"><Pic name="cut-lineup" alt="Four JR Pro Cycling riders in team kit, standing in line" sizes="(max-width: 800px) 150vw, 80vw" widths={[800, 1200, 1594]} /></div>
+    <div class="riders-text"><div class="wrap"><h2 class="big" data-split>{t.riders.title}</h2><div><p class="lead">{t.riders.p}</p><a class="link" href={`${t.base}/team`}>{t.riders.a}</a></div></div></div>
+  </section>
+
+  <section class="climb" id="climb" data-stage="climb" data-stops="0.02,0.18,0.32,0.45,0.61,0.8,0.97" aria-labelledby="climb-h">
+    <div class="pin">
+      <div class="wrap climb-in">
+        <div class="beat beat-climb" data-a="-1" data-b="0.105"><h2 class="huge" id="climb-h">{t.climb.title}</h2><p class="lead">{t.climb.p}</p></div>
+        {t.climb.beats.map(([place, h, p], i) => <div class="beat beat-climb" data-a={at[i][0]} data-b={at[i][1]}><p class="place">{place}</p><h3 class="big">{h}</h3><p class="lead">{p}</p>{i === 5 && <a class="btn" href={`${t.base}/about`}>{t.climb.a}</a>}</div>)}
+      </div>
+      <div class="profile" aria-hidden="true">
+        <p class="alt"><span data-alt>1213</span> {t.climb.unit}</p>
+        <div class="profile-map">
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d={`${line}L1000 100L0 100Z`} class="pf-all" /><path d={`${line}L1000 100L0 100Z`} class="pf-done" /></svg>
+          {t.climb.places.map((p, i) => <span class="pf-name" style={`left:${marks[i] * 100}%`}>{p}</span>)}
+        </div>
+      </div>
+      <a class="map-credit" href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap</a>
+    </div>
+  </section>
+
+  <section class="legacy">
+    <div class="legacy-photo"><div data-y="-9" style="--y: -9"><Pic name="kiya-racing" alt={t.legacy.kiyaAlt} sizes="100vw" widths={[800, 1280, 1800]} /></div></div>
+    <div class="wrap legacy-in">
+      <blockquote><p class="huge" data-split>{t.legacy.quote}</p><footer>{t.legacy.by}</footer></blockquote>
+      <figure class="print"><Pic name="jemal" alt={t.legacy.jemal} sizes="195px" widths={[195]} q={90} /><figcaption>{t.legacy.jemal}</figcaption></figure>
+      <div class="legacy-text"><h2 class="mid">{t.legacy.title}</h2><p>{t.legacy.p}</p></div>
+    </div>
+  </section>
+
+  <Reel t={t} />
+
+  <Kit t={t} />
+
+  <section class="goal">
+    <div class="wrap goal-in">
+      <div><h2 class="big" data-split>{t.goal.title}</h2><p class="lead">{t.goal.p}</p></div>
+      <ul class="goal-list">{t.goal.list.map((g) => <li>{g}</li>)}</ul>
+    </div>
+  </section>
+
+  <Ride t={t} />
+
+  <Sponsor t={t} />
+
+  <section class="faq"><div class="wrap faq-in"><h2 class="big">{t.faq.title}</h2><div>{t.faq.list.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+  <End t={t} />
+  <canvas id="stage" aria-hidden="true"></canvas>
+</Layout>

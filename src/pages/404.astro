@@ -1,0 +1,7 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { en as t } from '../data/content.js';
+---
+<Layout t={{ ...t, meta: { ...t.meta, '404': ['Page not found | JR Pro Cycling Team', t.notFound[1]] } }} page="404">
+  <section class="story-hero lost"><div class="wrap"><h1 class="mega">{t.notFound[0]}</h1><p class="lead">{t.notFound[1]}</p><a class="btn" href="/">{t.notFound[2]}</a></div></section>
+</Layout>

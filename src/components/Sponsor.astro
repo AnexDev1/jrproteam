@@ -1,0 +1,20 @@
+---
+const { t, level = 'h2' } = Astro.props; const H = level; const s = t.sponsor;
+---
+<section class="sponsor" data-stage="name" id="your-name">
+  <div class="sponsor-pin">
+    <div class="sponsor-drag" data-drag></div>
+    <div class="wrap sponsor-in">
+      <div class="sponsor-text">
+        <H class="big" data-split>{s.title}</H>
+        <p class="lead">{s.p}</p>
+        <div class="field"><label for="brand">{s.label}</label><input id="brand" type="text" maxlength="18" autocomplete="organization" placeholder={s.ph} aria-describedby="brand-note" /></div>
+        <fieldset class="paint only-3d"><legend>{s.paint}</legend>
+          <div class="swatches">{['', '#fcdd09', '#48cba2', '#da121a', '#12181b'].map((c, i) => <button type="button" class="swatch" data-paint={c} aria-pressed={i === 0} aria-label={s.colours[i]} title={s.colours[i]} style={`--c:${c || '#2fb9ca'}`}></button>)}
+            <label class="swatch own" title={s.own}><span class="sr">{s.own}</span><input type="color" value="#7a3cff" data-own /></label></div></fieldset>
+        <div class="sponsor-row"><a class="btn" href={`${t.base}/contact`} data-brand-link>{s.a}</a><button type="button" class="link only-3d" data-save data-saved={s.saved}>{s.save}</button></div>
+        <p class="small" id="brand-note"><span class="only-3d">{s.hint} </span>{s.note}</p>
+      </div>
+    </div>
+  </div>
+</section>

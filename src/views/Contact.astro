@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Pic from '../components/Pic.astro';
+import { site } from '../data/content.js';
+const { t } = Astro.props; const d = t.contact;
+---
+<Layout t={t} page="contact">
+  <section class="contact"><div class="wrap contact-in">
+    <div class="contact-head"><h1 class="mega" data-split>{d.title}</h1><p class="lead">{d.p}</p>
+      <dl class="ways"><div><dt>{d.phone}</dt><dd><a href={`tel:${site.phone[0]}`}>{site.phone[1]}</a><a href={`tel:${site.phone2[0]}`}>{site.phone2[1]}</a></dd></div><div><dt>{d.email}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div><div><dt>{d.follow}</dt><dd>{Object.entries(site.social).map(([k, h]) => <a href={h} rel="noopener">{k}</a>)}</dd></div></dl></div>
+    <form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="website" data-sending={d.sending} data-ok={d.ok} data-bad={d.bad} data-need={d.need} data-bike={d.bikeMsg('{name}')}>
+      <input type="hidden" name="form-name" value="contact" /><p class="pot"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+      <div class="field"><label for="f-name">{d.fName}</label><input id="f-name" name="name" type="text" autocomplete="name" required /></div>
+      <div class="field"><label for="f-email">{d.fEmail}</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+      <div class="field"><label for="f-topic">{d.fTopic}</label><select id="f-topic" name="topic">{d.topics.map((o) => <option>{o}</option>)}</select></div>
+      <div class="field"><label for="f-msg">{d.fMsg}</label><textarea id="f-msg" name="message" rows="5" required></textarea></div>
+      <button class="btn" type="submit">{d.send}</button><p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="contact-photo" data-y="-4" style="--y: -4"><Pic name="cut-riding" alt="A JR rider on the bike, seen from the side" sizes="(max-width: 800px) 100vw, 60vw" /></div></section>
+</Layout>

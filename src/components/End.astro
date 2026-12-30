@@ -1,0 +1,10 @@
+---
+import { site } from '../data/content.js';
+const { t } = Astro.props;
+---
+<section class="end">
+  <div class="wrap">
+    <h2 class="huge" data-split>{t.end.title}</h2>
+    <div class="end-row"><p class="lead">{t.end.p}</p><p class="end-links"><a class="btn" href={`${t.base}/contact`}>{t.end.a}</a><a class="link" href={`tel:${site.phone[0]}`}>{site.phone[1]}</a></p></div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Pic from '../components/Pic.astro';
+import End from '../components/End.astro';
+const { t } = Astro.props; const d = t.team;
+const works = ['rider-misty-road', 'rider-between', 'kit-shorts', 'rider-climbing'];
+const gallery = [['rider-arms-folded', 'A JR rider with folded arms as teammates move past'], ['jersey-front', 'Close view of the JR jersey and gloves'], ['rider-green-hills', 'A JR rider on the road past green hills'], ['rider-team-passing', 'A JR rider looking at the camera as teammates pass'], ['socks', 'A rider pulling up a white team sock'], ['rider-hands-on-hips', 'A JR rider in full team kit'], ['rider-profile', 'A JR rider in profile, with teammates around him'], ['jersey-back', 'The back of the JR jersey, with partner names']];
+---
+<Layout t={t} page="team">
+  <section class="riders riders-hero">
+    <h1 class="riders-back" data-y="-14" style="--y: -14">{d.title}</h1>
+    <div class="riders-cut" data-y="4" style="--y: 4"><Pic name="cut-lineup" alt="Four JR Pro Cycling riders in team kit, standing in line" sizes="(max-width: 800px) 150vw, 80vw" widths={[800, 1200, 1594]} eager /></div>
+  </section>
+  <section class="plain"><div class="wrap two"><div><p class="lead">{d.p}</p><h2 class="big" data-split>{d.whyTitle}</h2></div><div class="copy">{d.why.map((p) => <p>{p}</p>)}</div></div></section>
+  <section class="people">
+    <div class="wrap person"><figure class="print"><Pic name="jemal" alt={d.founder[0]} sizes="195px" widths={[195]} q={90} /></figure><div><h2 class="big" data-split>{d.founder[0]}</h2><p class="role">{d.founder[1]}</p><p class="lead">{d.founder[2]}</p></div></div>
+  </section>
+  <section class="kiya">
+    <div class="legacy-photo"><div data-y="-9" style="--y: -9"><Pic name="kiya-racing" alt={t.legacy.kiyaAlt} sizes="100vw" widths={[800, 1280, 1800]} /></div></div>
+    <div class="wrap two"><div><h2 class="big" data-split>{d.kiya[0]}</h2><p class="role">{d.kiya[1]}</p><dl class="results">{d.results.map(([y, r]) => <div><dt>{y}</dt><dd>{r}</dd></div>)}</dl></div><div class="copy"><p>{d.kiya[2]}</p><p>{d.kiya[3]}</p></div></div>
+  </section>
+  <section class="works"><div class="wrap"><h2 class="big" data-split>{d.worksTitle}</h2>
+    <div class="works-grid">{t.build.stops.map(([, h, p], i) => <article><div class="shot"><div data-y="-7" style="--y: -7"><Pic name={works[i]} sizes="(max-width: 800px) 92vw, 46vw" /></div></div><h3 class="mid">{h}</h3><p>{p}</p></article>)}</div></div></section>
+  <section class="gallery" aria-label={d.galleryTitle}><div class="wrap"><h2 class="big" data-split>{d.galleryTitle}</h2></div>
+    <div class="strip" tabindex="0" role="group" aria-label={d.galleryTitle}>{gallery.map(([n, a]) => <Pic name={n} alt={a} sizes="(max-width: 800px) 72vw, 30vw" />)}</div></section>
+  <End t={t} />
+</Layout>

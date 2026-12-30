@@ -1,0 +1,5 @@
+---
+import { box, fill, edge } from '../data/logo.js';
+const { outline = '#fff', letters = 'currentColor', class: c } = Astro.props;
+---
+<svg class={c} viewBox={`0 0 ${box[0]} ${box[1]}`} aria-hidden="true"><path d={edge} fill={outline} fill-rule="evenodd"/><path d={fill} fill={letters} fill-rule="evenodd"/></svg>

@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Pic from '../components/Pic.astro';
+import End from '../components/End.astro';
+import climb from '../data/climb.json';
+const { t } = Astro.props; const d = t.about;
+const E = climb.road.map((r) => r[2]);
+const pts = E.filter((_, i) => i % 5 === 0 || i === E.length - 1).map((e, i, a) => `${((i / (a.length - 1)) * 1000).toFixed(1)} ${(300 - ((e - 1150) / 1350) * 290).toFixed(1)}`);
+const pics = { 1: ['jemal', ''], 3: ['rider-climbing', 'A JR rider climbing a wet road'], 7: ['rider-green-hills', 'A JR rider on the road past green hills'], 8: ['rider-misty-road', 'A JR rider smiling beside his bike on a misty road'] };
+---
+<Layout t={t} page="about">
+  <section class="story-hero"><div class="wrap"><h1 class="mega" data-split>{d.title}</h1><p class="lead">{d.p}</p></div>
+    <svg class="ridge" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d={`M${pts.join('L')}L1000 300L0 300Z`} /></svg></section>
+  <div class="chapters">
+    {d.chapters.map(([h, p, names], i) => <section class:list={['chapter', { dark: i === d.dark, last: i === d.chapters.length - 1, flip: i % 2 }]}><div class="wrap chapter-in">
+      <h2 class="big" data-split>{h}</h2><div class="copy"><p>{p}</p>{names && <ul class="riders-list">{names.map((n) => <li>{n}</li>)}</ul>}</div>
+      {pics[i] && (pics[i][0] === 'jemal' ? <figure class="print"><Pic name="jemal" alt={t.legacy.jemal} sizes="195px" widths={[195]} q={90} /></figure> : <div class="shot tall"><div data-y="-8" style="--y: -8"><Pic name={pics[i][0]} alt={pics[i][1]} sizes="(max-width: 800px) 92vw, 40vw" /></div></div>)}
+    </div></section>)}
+  </div>
+  <section class="goal"><div class="wrap goal-in"><div><h2 class="big" data-split>{t.goal.title}</h2><p class="lead">{t.climb.beats[5][2]}</p><p>{t.goal.p}</p></div><ul class="goal-list">{t.goal.list.map((g) => <li>{g}</li>)}</ul></div></section>
+  <End t={t} />
+</Layout>

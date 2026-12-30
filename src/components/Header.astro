@@ -1,0 +1,17 @@
+---
+import Logo from './Logo.astro';
+const { t, page, tone } = Astro.props;
+const slug = page === 'home' ? '' : page === '404' ? '' : page;
+const items = Object.entries(t.nav);
+const other = (b) => `${b}/${slug}`;
+---
+<header class="top" data-tone={tone}>
+  <a class="top-logo" href={`${t.base}/`} aria-label={t.home}><Logo letters="#0a1418" /></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-open={t.menu} data-close={t.close}>{t.menu}</button>
+  <nav id="nav" class="nav" aria-label={t.menu}>
+    <ul>
+      {items.map(([k, label]) => <li><a href={`${t.base}/${k}`} aria-current={page === k ? 'page' : undefined}>{label}</a></li>)}
+    </ul>
+    <p class="langs"><a href={other('')} lang="en" hreflang="en" aria-current={t.lang === 'en' ? 'true' : undefined}>EN</a><a href={other('/am')} lang="am" hreflang="am" class="am-label" aria-current={t.lang === 'am' ? 'true' : undefined}>አማ</a></p>
+  </nav>
+</header>
