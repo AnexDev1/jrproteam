@@ -27,9 +27,9 @@ Page addresses match the old site, so existing links keep working.
 
 ## Put it online
 
-Live at https://anexdev1.github.io/jrproteam/ (GitHub Pages). Every push to `main` builds the site and puts it online in a minute or two: see `.github/workflows/deploy.yml`.
+The site runs on Vercel, which rebuilds it after every push to `main`. The settings are in `vercel.json`.
 
-To move it to jrprocyclingteam.com, change `build:pages` to `build` in that workflow (which drops the `/jrproteam` folder from every address), then set the domain under Settings, Pages.
+To move it to jrprocyclingteam.com, add the domain to the project in Vercel, make it the main one, and redeploy.
 
 The contact form opens the visitor's own email app with the message filled in, addressed to the team. No form service or account is involved.
 
