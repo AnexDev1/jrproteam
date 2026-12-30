@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "scripts": { "dev": "astro dev", "build": "astro build", "build:pages": "astro build --site https://anexdev1.github.io --base /jrproteam", "preview": "astro preview" },
   "dependencies": {
     "@fontsource-variable/anybody": "^6.0.0",
     "@fontsource-variable/instrument-sans": "^6.0.0",

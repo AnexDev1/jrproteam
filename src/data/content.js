@@ -1,3 +1,5 @@
+import { ROOT } from './root.js';
+
 // Every word on the site, in both languages. Edit here, nowhere else.
 export const site = {
   email: 'jrprocyclingteam@gmail.com',
@@ -15,7 +17,7 @@ export const site = {
 };
 
 export const en = {
-  lang: 'en', base: '', name: 'JR Pro Cycling Team', skip: 'Skip to content', menu: 'Menu', close: 'Close',
+  lang: 'en', base: ROOT, name: 'JR Pro Cycling Team', skip: 'Skip to content', menu: 'Menu', close: 'Close',
   nav: { team: 'Team', about: 'Story', partners: 'Partners', contact: 'Contact' }, cta: 'Partner with us', home: 'JR Pro Cycling Team, home',
   meta: {
     home: ['JR Pro Cycling Team | Dire Dawa, Ethiopia', 'JR Pro Cycling Team is a road cycling team in Dire Dawa, Ethiopia, founded by Olympian Jemal Rogora and his son Kiya, the 2022 national champion.'],
@@ -112,8 +114,8 @@ export const en = {
   },
   contact: {
     title: 'Talk to us', p: 'Sponsorship, equipment, press, or riding for the team. We read everything.',
-    fName: 'Your name', fEmail: 'Your email', fTopic: 'What is it about?', topics: ['Sponsorship', 'Riding for the team', 'Press', 'Something else'], fMsg: 'Message', send: 'Send message',
-    sending: 'Sending…', ok: 'Thank you. Your message has been sent.', bad: 'The message could not be sent. Please email or call us instead.', need: 'Please fill in your name, a valid email address and a message.',
+    fName: 'Your name', fTopic: 'What is it about?', topics: ['Sponsorship', 'Riding for the team', 'Press', 'Something else'], fMsg: 'Message', send: 'Write the email',
+    ok: 'Your email is ready. Press send in your email app.', gmail: 'Nothing opened? Use Gmail', need: 'Please fill in your name and a message.',
     email: 'Email', phone: 'Phone', follow: 'Follow', where: 'Dire Dawa, Ethiopia',
   },
   foot: { made: 'Dire Dawa, Ethiopia', top: 'Back to top' },
@@ -121,7 +123,7 @@ export const en = {
 };
 
 export const am = {
-  lang: 'am', base: '/am', name: 'ጄአር ፕሮ ሳይክሊንግ ቡድን', skip: 'ወደ ዋናው ይዘት ዝለል', menu: 'ማውጫ', close: 'ዝጋ',
+  lang: 'am', base: `${ROOT}/am`, name: 'ጄአር ፕሮ ሳይክሊንግ ቡድን', skip: 'ወደ ዋናው ይዘት ዝለል', menu: 'ማውጫ', close: 'ዝጋ',
   nav: { team: 'ቡድኑ', about: 'ታሪካችን', partners: 'አጋሮች', contact: 'ያግኙን' }, cta: 'አጋር ይሁኑ', home: 'ጄአር ፕሮ ሳይክሊንግ ቡድን፣ መነሻ',
   meta: {
     home: ['ጄአር ፕሮ ሳይክሊንግ ቡድን | ድሬዳዋ፣ ኢትዮጵያ', 'ጄአር ፕሮ ሳይክሊንግ ቡድን በድሬዳዋ፣ ኢትዮጵያ የሚገኝ የብስክሌት ቡድን ነው፤ በኦሎምፒክ ተሳታፊው ጀማል ሮጎራና በልጁ ኪያ የተመሰረተ።'],
@@ -205,8 +207,8 @@ export const am = {
     ], dark: 6,
   },
   contact: {
-    title: 'ያግኙን', p: 'ጥያቄ፣ አጋርነት ወይም ፕሬስ፤ ይጻፉልን።', fName: 'ስምዎ', fEmail: 'ኢሜይልዎ', fTopic: 'ስለ ምንድን ነው?', topics: ['አጋርነት', 'ቡድኑን መቀላቀል', 'ፕሬስ', 'ሌላ'], fMsg: 'መልዕክት', send: 'መልዕክት ላክ',
-    sending: 'በመላክ ላይ…', ok: 'እናመሰግናለን። መልዕክትዎ ተልኳል።', bad: 'መልዕክቱ አልተላከም። እባክዎ በኢሜይል ወይም በስልክ ያግኙን።', need: 'እባክዎ ስምዎን፣ ትክክለኛ ኢሜይልዎንና መልዕክትዎን ይሙሉ።',
+    title: 'ያግኙን', p: 'ጥያቄ፣ አጋርነት ወይም ፕሬስ፤ ይጻፉልን።', fName: 'ስምዎ', fTopic: 'ስለ ምንድን ነው?', topics: ['አጋርነት', 'ቡድኑን መቀላቀል', 'ፕሬስ', 'ሌላ'], fMsg: 'መልዕክት', send: 'ኢሜይሉን ይጻፉ',
+    ok: 'ኢሜይልዎ ተዘጋጅቷል። በኢሜይል መተግበሪያዎ ላይ ላክ የሚለውን ይጫኑ።', gmail: 'አልተከፈተም? በጂሜይል ይክፈቱ', need: 'እባክዎ ስምዎንና መልዕክትዎን ይሙሉ።',
     email: 'ኢሜይል', phone: 'ስልክ', follow: 'ይከተሉን', where: 'ድሬዳዋ፣ ኢትዮጵያ',
   },
   foot: { made: 'ድሬዳዋ፣ ኢትዮጵያ', top: 'ወደ ላይ' },

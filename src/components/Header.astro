@@ -1,9 +1,10 @@
 ---
 import Logo from './Logo.astro';
+import { ROOT } from '../data/root.js';
 const { t, page, tone } = Astro.props;
 const slug = page === 'home' ? '' : page === '404' ? '' : page;
 const items = Object.entries(t.nav);
-const other = (b) => `${b}/${slug}`;
+const other = (b) => `${ROOT}${b}/${slug}`;
 ---
 <header class="top" data-tone={tone}>
   <a class="top-logo" href={`${t.base}/`} aria-label={t.home}><Logo letters="#0a1418" /></a>

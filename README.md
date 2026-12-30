@@ -27,9 +27,11 @@ Page addresses match the old site, so existing links keep working.
 
 ## Put it online
 
-`netlify.toml` holds the build settings. Try it as a separate Netlify site first; move the domain once the team approves.
+Live at https://anexdev1.github.io/jrproteam/ (GitHub Pages). Every push to `main` builds the site and puts it online in a minute or two: see `.github/workflows/deploy.yml`.
 
-The contact form uses Netlify Forms. Turn on form detection in the Netlify site settings, set the email that gets notified, then send one test message. It does not deliver messages when run on your own computer.
+To move it to jrprocyclingteam.com, change `build:pages` to `build` in that workflow (which drops the `/jrproteam` folder from every address), then set the domain under Settings, Pages.
+
+The contact form opens the visitor's own email app with the message filled in, addressed to the team. No form service or account is involved.
 
 ## Take it for a spin (the rideable bike)
 

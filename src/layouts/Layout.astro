@@ -5,15 +5,17 @@ import text from '../fonts/instrument.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/content.js';
+import { ROOT } from '../data/root.js';
+const home = new URL(`${ROOT}/`, Astro.site).href;
 const { t, page, tone = 'light' } = Astro.props;
 const [title, description] = t.meta[page] ?? [t.name, ''];
 const slug = page === 'home' ? '' : page;
 const url = (base) => new URL(`${base}/${slug}`, Astro.site).href;
 const canonical = url(t.base);
-const og = new URL('/og-image.jpg', Astro.site).href;
+const og = new URL(`${ROOT}/og-image.jpg`, Astro.site).href;
 const org = {
-  '@context': 'https://schema.org', '@type': 'SportsTeam', '@id': `${Astro.site}#organization`, name: 'JR Pro Cycling Team', alternateName: 'ጄአር ፕሮ ሳይክሊንግ ቡድን', url: Astro.site.href,
-  sport: 'Cycling', logo: new URL('/icon-512.png', Astro.site).href, image: og, email: site.email, telephone: site.phone[0],
+  '@context': 'https://schema.org', '@type': 'SportsTeam', '@id': `${home}#organization`, name: 'JR Pro Cycling Team', alternateName: 'ጄአር ፕሮ ሳይክሊንግ ቡድን', url: home,
+  sport: 'Cycling', logo: new URL(`${ROOT}/icon-512.png`, Astro.site).href, image: og, email: site.email, telephone: site.phone[0],
   address: { '@type': 'PostalAddress', addressLocality: 'Dire Dawa', addressCountry: 'ET' },
   founder: [{ '@type': 'Person', name: 'Jemal Rogora' }, { '@type': 'Person', name: 'Kiya Jemal Rogora' }], sameAs: Object.values(site.social),
 };
@@ -28,9 +30,9 @@ const graph = page === 'home' ? [org, { '@context': 'https://schema.org', '@type
     <meta name="description" content={description} />
     {page === '404' ? <meta name="robots" content="noindex" /> : <Fragment>
       <link rel="canonical" href={canonical} />
-      <link rel="alternate" hreflang="en" href={url('')} />
-      <link rel="alternate" hreflang="am" href={url('/am')} />
-      <link rel="alternate" hreflang="x-default" href={url('')} />
+      <link rel="alternate" hreflang="en" href={url(ROOT)} />
+      <link rel="alternate" hreflang="am" href={url(`${ROOT}/am`)} />
+      <link rel="alternate" hreflang="x-default" href={url(ROOT)} />
     </Fragment>}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="JR Pro Cycling Team" />
@@ -42,8 +44,8 @@ const graph = page === 'home' ? [org, { '@context': 'https://schema.org', '@type
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#a9d3e0" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={`${ROOT}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${ROOT}/apple-touch-icon.png`} />
     <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={text} as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js')</script>

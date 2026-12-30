@@ -1,8 +1,9 @@
 // The sound of the bike, made only from real recordings: single pawl clicks of a turning hub, a chain running
 // over its sprockets, the hum of a spinning wheel, and the knock of a shift. Loaded when a visitor turns sound on.
+import { ROOT } from '../data/root.js';
 export const PAWLS = 36; // clicks in one turn of the wheel
 export async function loadHub(ctx) {
-  const res = await fetch('/hub-sound.bin'); if (!res.ok) throw new Error('sound ' + res.status);
+  const res = await fetch(`${ROOT}/hub-sound.bin`); if (!res.ok) throw new Error('sound ' + res.status);
   const b = await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), v = new DataView(b), n = v.getUint32(0, true), list = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), out = { click: [], shift: [], chain: [] }; let o = 4 + n;
   for (const [kind, rate, len] of list) { const a = ctx.createBuffer(1, len, rate), d = a.getChannelData(0); for (let i = 0; i < len; i++, o += 2) d[i] = v.getInt16(o, true) / 32768; out[kind] ? out[kind].push(a) : (out[kind] = a); }
   return out;

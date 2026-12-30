@@ -1,4 +1,5 @@
 // The team jersey. The cloth was draped by scripts/bake-jersey.mjs; here it gets its print, weave, seams, zip and light.
+import { ROOT } from '../data/root.js';
 import * as THREE from 'three';
 import { edge, fill, box } from '../data/logo.js';
 import { merge } from './geo.js';
@@ -9,7 +10,7 @@ const ANG = 36 * Math.PI / 180, SX = 0.165, SY = 0.472, CUFF = 0.25, INK = '#0d1
 
 /** Reads the draped cloth: positions, baked shade, triangles and the edges of the four openings. */
 export async function loadCloth(breath) {
-  const res = await fetch('/jersey.bin'); if (!res.ok) throw new Error('jersey ' + res.status);
+  const res = await fetch(`${ROOT}/jersey.bin`); if (!res.ok) throw new Error('jersey ' + res.status);
   const buf = await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), h = new DataView(buf), b = new Uint8Array(buf);
   const n = h.getUint32(0, true), nt = h.getUint32(4, true), nl = h.getUint32(8, true); let o = 16;
   const lo = [-0.42, -0.02, -0.2], span = [0.84, 0.7, 0.4], pos = new Float32Array(n * 3), shade = new Float32Array(n), idx = new Uint16Array(nt * 3);

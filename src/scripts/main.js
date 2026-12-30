@@ -114,20 +114,18 @@ if (canvas) {
 const kit = $('.kit'); if (kit) initKit(kit, () => stage);
 const ride = $('.ride'); if (ride) initRide(ride, () => stage);
 
-/* ---------- contact form (Netlify Forms) ---------- */
+/* ---------- contact form: writes the email in the visitor's own mail app, so nothing passes through a service ---------- */
 const form = $('.form');
 if (form) {
-  const say = $('.form-status', form), msg = form.elements.message;
+  const say = $('.form-status', form), f = form.elements;
   form.noValidate = true;
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault(); say.className = 'form-status';
-    const bad = $$('input,textarea', form).filter((f) => !f.checkValidity()); $$('input,textarea', form).forEach((f) => f.setAttribute('aria-invalid', bad.includes(f)));
+    const need = [f.name, f.message], bad = need.filter((x) => !x.value.trim()); need.forEach((x) => x.setAttribute('aria-invalid', bad.includes(x)));
     if (bad.length) { say.textContent = form.dataset.need; say.classList.add('bad'); bad[0].focus(); return; }
-    say.textContent = form.dataset.sending; const b = $('button', form); b.disabled = true;
-    try {
-      const r = await fetch(location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)) });
-      if (!r.ok) throw new Error(r.status); form.reset(); say.textContent = form.dataset.ok; say.classList.add('ok');
-    } catch { say.textContent = form.dataset.bad; say.classList.add('bad'); }
-    b.disabled = false;
+    const to = form.dataset.to, su = encodeURIComponent(`${f.topic.value}: ${f.name.value.trim()}`), body = encodeURIComponent(`${f.message.value.trim()}\n\n${f.name.value.trim()}`);
+    location.href = `mailto:${to}?subject=${su}&body=${body}`;
+    const a = document.createElement('a'); a.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${body}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = form.dataset.gmail;
+    say.replaceChildren(form.dataset.ok, ' ', a); say.classList.add('ok');
   });
 }

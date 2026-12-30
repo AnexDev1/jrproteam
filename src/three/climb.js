@@ -1,5 +1,6 @@
 // The road from Dire Dawa to Kulubi as a relief model: real elevation (Terrain Tiles on AWS)
 // and the real road (OpenStreetMap). One unit is one kilometre.
+import { ROOT } from '../data/root.js';
 import * as THREE from 'three';
 import data from '../data/climb.json';
 
@@ -20,9 +21,9 @@ const moods = [
 export async function createClimb({ renderer, env, bright = 1, phone, breath }) {
   const { w, h, nx, ny, min, max, road, marks } = data, N = nx * ny;
   const [bin, relief] = await Promise.all([
-    fetch('/climb/height.bin').then((r) => { if (!r.ok) throw new Error('height ' + r.status); return r.arrayBuffer(); }),
+    fetch(`${ROOT}/climb/height.bin`).then((r) => { if (!r.ok) throw new Error('height ' + r.status); return r.arrayBuffer(); }),
     // Decoded away from the page, so it arrives ready to use.
-    fetch('/climb/relief.webp').then((r) => { if (!r.ok) throw new Error('relief ' + r.status); return r.blob(); }).then((b) => createImageBitmap(b, { imageOrientation: 'flipY', colorSpaceConversion: 'none', premultiplyAlpha: 'none' })).then((i) => { const t = new THREE.Texture(i); t.flipY = false; t.needsUpdate = true; return t; }),
+    fetch(`${ROOT}/climb/relief.webp`).then((r) => { if (!r.ok) throw new Error('relief ' + r.status); return r.blob(); }).then((b) => createImageBitmap(b, { imageOrientation: 'flipY', colorSpaceConversion: 'none', premultiplyAlpha: 'none' })).then((i) => { const t = new THREE.Texture(i); t.flipY = false; t.needsUpdate = true; return t; }),
   ]);
   const b = new Uint8Array(bin), hgt = new Float32Array(N);
   for (let j = 0; j < ny; j++) { let p = 0; for (let i = 0; i < nx; i++) { const k = j * nx + i; p = (p + (b[k] << 8) + b[N + k]) & 65535; hgt[k] = ((min + (p / 65535) * (max - min)) / 1000) * LIFT; } if (j % 60 === 59) await breath(); }

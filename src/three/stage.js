@@ -1,5 +1,6 @@
 // One fixed canvas shared by every 3D moment on the page. Sections opt in with
 // data-stage="hero | build | ride | name | climb | kit", and nothing renders when none is on screen.
+import { ROOT } from '../data/root.js';
 import * as THREE from 'three';
 import { bikeSteps, setLogo } from './bike.js';
 import { fill } from '../data/logo.js';
@@ -57,7 +58,7 @@ function studioEnv(renderer) {
 
 /** The same studio, already blurred for every roughness and saved to a file (six sizes of a six-sided cube). */
 async function bakedEnv() {
-  const res = await fetch('/studio-light.bin'); if (!res.ok) throw new Error('light ' + res.status);
+  const res = await fetch(`${ROOT}/studio-light.bin`); if (!res.ok) throw new Error('light ' + res.status);
   const raw = new Uint8Array(await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), mips = []; let q = 0;
   for (let n = 128; n >= 4; n >>= 1) {
     const sides = [];
