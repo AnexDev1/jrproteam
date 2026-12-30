@@ -90,25 +90,32 @@ if (reel && !reduced) {
 let stage; const paint = initPaint(() => stage);
 
 /* ---------- 3D, after the page is readable ---------- */
-const canvas = $('#stage');
-if (canvas) {
+if ($('#stage')) {
   const saver = navigator.connection?.saveData, gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
   const off = () => { root.classList.add('no-3d'); root.classList.remove('has-3d'); };
-  if (saver || !gl) off();
-  else {
-    const start = async () => {
-      try {
-        const [{ createStage }] = await Promise.all([import('../three/stage.js'), document.fonts.load('900 80px "Anybody Variable"', 'JR')]);
-        const sections = $$('[data-stage]').map((el) => ({ el, kind: el.dataset.stage, stops: el.dataset.stops?.split(',').map(Number) }));
-        stage = await createStage({ canvas, sections, reduced, onReady: () => root.classList.add('has-3d') });
-        paint?.();
-        canvas.addEventListener('webglcontextlost', off);
-        if (import.meta.env.DEV) window.__stage = stage;
-      } catch (e) { console.warn('3D unavailable', e); off(); }
-    };
-    // Let the headline paint first.
-    requestAnimationFrame(() => setTimeout(start, 60));
-  }
+  // Phones, iPhones above all, take the graphics away when memory is short or the visitor has been in another app.
+  // The picture is redrawn when they give them back. If they don't, or it happens again, a lighter stage is built on a new canvas.
+  let drops = 0, end;
+  const start = async (lite) => {
+    end = new AbortController(); const { signal } = end; let canvas = $('#stage'), lost = false, timer = 0, mine = null;
+    if (lite) { const fresh = canvas.cloneNode(); canvas.replaceWith(fresh); canvas = fresh; root.classList.add('no-climb', 'no-kit'); }
+    const again = () => { if (signal.aborted) return; clearInterval(timer); end.abort(); stage = null; root.classList.remove('has-3d'); if (lite && drops > 3) off(); else start(true); };
+    canvas.addEventListener('webglcontextlost', () => {
+      lost = true; root.classList.remove('has-3d'); if (!document.hidden) drops++; if (!mine) return; // still starting: the catch below deals with it
+      if (drops > 1) { again(); return; }
+      let waited = 0; clearInterval(timer); timer = setInterval(() => { if (!document.hidden && ++waited >= 3) again(); }, 1000);
+    }, { signal });
+    canvas.addEventListener('webglcontextrestored', () => { lost = false; clearInterval(timer); if (mine) { mine.redraw(); root.classList.add('has-3d'); } }, { signal });
+    try {
+      const [{ createStage }] = await Promise.all([import('../three/stage.js'), document.fonts.load('900 80px "Anybody Variable"', 'JR')]);
+      const sections = $$('[data-stage]').map((el) => ({ el, kind: el.dataset.stage, stops: el.dataset.stops?.split(',').map(Number) }));
+      mine = await createStage({ canvas, sections, reduced, lite, signal, onReady: () => { if (!lost && !signal.aborted) root.classList.add('has-3d'); } });
+      if (lost) { again(); return; }
+      stage = mine; paint?.();
+      if (import.meta.env.DEV) window.__stage = stage;
+    } catch (e) { if (signal.aborted) return; console.warn('3D unavailable', e); if (lost && drops < 3) again(); else { end.abort(); off(); } }
+  };
+  if (saver || !gl) off(); else requestAnimationFrame(() => setTimeout(start, 60)); // let the headline paint first
 }
 
 const kit = $('.kit'); if (kit) initKit(kit, () => stage);

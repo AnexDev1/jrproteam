@@ -102,9 +102,11 @@ async function inSlices(steps) { let t = performance.now(); for (;;) { const r =
 /** Waits until the graphics card has finished everything it was given. */
 async function drained(gl) { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); for (let i = 0; i < 120; i++) { await new Promise((r) => setTimeout(r, 12)); if (gl.getSyncParameter(f, gl.SYNC_STATUS) === gl.SIGNALED) break; } gl.deleteSync(f); }
 
-export async function createStage({ canvas, sections, onReady, reduced = false }) {
+/** lite leaves out the mountain and the jersey, for a device that has already run out of graphics memory. Aborting the signal takes the stage down. */
+export async function createStage({ canvas, sections, onReady, signal, lite = false, reduced = false }) {
   const phone = Math.min(innerWidth, innerHeight) < 700 || (navigator.deviceMemory || 8) <= 4;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+  signal?.addEventListener('abort', () => renderer.dispose());
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.18;
   // Sharp, but never more pixels than a laptop's built-in graphics can fill at full speed.
   let dpr = Math.min(devicePixelRatio || 1, phone ? 1.6 : 1.75, Math.max(1, Math.sqrt(2.9e6 / (innerWidth * innerHeight)))), W = 0, H = 0;
@@ -125,8 +127,8 @@ export async function createStage({ canvas, sections, onReady, reduced = false }
   const road = roadStrip(); rig.add(road);
   const cam = new THREE.PerspectiveCamera(26, 1, 0.05, 60), v = new THREE.Vector3();
 
-  let tracks, climb = null, climbLoading = false, kit = null, kitLoading = false, kitNext = null, kitPrimed = 0;
-  const cur = { ...base }, want = { ...base };
+  let tracks, climb = null, climbLoading = lite, kit = null, kitLoading = lite, kitNext = null, kitPrimed = 0;
+  const cur = { ...base }, want = { ...base }, live = { ...base };
   let tick = 0, stale = true, turned = '', force = 3, born = 0, calm = 0, primed = 0, waiting = null, rider = null, kind = null, roll = 0, lastX = null, arrive = -3.6, spin = 0, dragYaw = 0;
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 
@@ -138,14 +140,14 @@ export async function createStage({ canvas, sections, onReady, reduced = false }
   resize();
   // A phone's address bar changes the height all the time, so only react to real changes.
   let lw = innerWidth, lh = innerHeight;
-  addEventListener('resize', () => { if (innerWidth !== lw || Math.abs(innerHeight - lh) > 130) { lw = innerWidth; lh = innerHeight; resize(); } });
-  if (matchMedia('(hover: hover)').matches && !reduced) addEventListener('pointermove', (e) => { mouse.x = (e.clientX / innerWidth) * 2 - 1; mouse.y = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
+  addEventListener('resize', () => { if (innerWidth !== lw || Math.abs(innerHeight - lh) > 130) { lw = innerWidth; lh = innerHeight; resize(); } }, { signal });
+  if (matchMedia('(hover: hover)').matches && !reduced) addEventListener('pointermove', (e) => { mouse.x = (e.clientX / innerWidth) * 2 - 1; mouse.y = (e.clientY / innerHeight) * 2 - 1; }, { passive: true, signal });
 
   for (const s of sections.filter((s) => s.kind === 'name')) {
     let from = null; const pad = s.el.querySelector('[data-drag]') || s.el;
-    pad.addEventListener('pointerdown', (e) => { if (e.target.closest('input,button,a,label')) return; from = [e.clientX, dragYaw]; pad.setPointerCapture(e.pointerId); });
-    pad.addEventListener('pointermove', (e) => { if (from) dragYaw = from[1] - (e.clientX - from[0]) * 0.35; });
-    for (const t of ['pointerup', 'pointercancel']) pad.addEventListener(t, () => { from = null; });
+    pad.addEventListener('pointerdown', (e) => { if (e.target.closest('input,button,a,label')) return; from = [e.clientX, dragYaw]; pad.setPointerCapture(e.pointerId); }, { signal });
+    pad.addEventListener('pointermove', (e) => { if (from) dragYaw = from[1] - (e.clientX - from[0]) * 0.35; }, { signal });
+    for (const t of ['pointerup', 'pointercancel']) pad.addEventListener(t, () => { from = null; }, { signal });
   }
 
   function placeCamera(c) {
@@ -174,7 +176,7 @@ export async function createStage({ canvas, sections, onReady, reduced = false }
   const last = new Float64Array(24), seen = new Float64Array(24);
   const setDpr = (v) => { force = 3; dpr = v; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); };
   function frame(now) {
-    if (!running) return; requestAnimationFrame(frame);
+    if (!running || signal?.aborted) return; requestAnimationFrame(frame);
     const dt = Math.min((now - prev) / 1000, 0.1); prev = now;
     if (document.hidden) return;
     if (waiting && !(climb && kind === 'climb')) { // one share per frame, hidden: the studio is drawn over it straight away
@@ -203,6 +205,8 @@ export async function createStage({ canvas, sections, onReady, reduced = false }
     } else {
       const fresh = kind === null || kind === 'climb' || kind === 'kit'; if (fresh) { force = 3; stale = true; }
       takeBike('studio'); poseAt(tracks[best.kind], p, want);
+      // With less motion asked for the camera cuts from view to view, but the parts still follow the visitor's own scrolling.
+      if (reduced && best.kind === 'build') { poseAt(tracks.build, best.p, live); want.explode = live.explode; want.shadow = live.shadow; }
       // Pull back as the visitor speeds up, so the whole bike comes into view.
       const go = rider && best.kind === 'ride' ? ease(clamp(rider.speed / 13)) : 0; if (go) { want.fit *= 1 + go * 0.62; want.tx += go * 0.2; want.ty += go * 0.12; want.yaw -= go * 6; }
       const k = fresh || reduced ? 1 : 1 - Math.exp(-dt * 6);
@@ -266,5 +270,5 @@ export async function createStage({ canvas, sections, onReady, reduced = false }
       renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam); out.getContext('2d').drawImage(canvas, 0, 0); stale = true; resize(); renderer.render(scene, cam); return out;
     },
     /** Hands the pedals to the visitor. r is { speed, wheel, crank, gear }, updated from outside. */
-    setRider(r) { rider = r; }, setComputer: (...a) => { bike.setComputer(...a); force = Math.max(force, 1); }, stats: () => ({ dpr, tris: renderer.info.render.triangles, calls: renderer.info.render.calls, kind, climb: !!climb }), stop() { running = false; }, renderer, scene, cam };
+    setRider(r) { rider = r; }, setComputer: (...a) => { bike.setComputer(...a); force = Math.max(force, 1); }, stats: () => ({ dpr, tris: renderer.info.render.triangles, calls: renderer.info.render.calls, kind, climb: !!climb }), stop() { running = false; }, redraw() { force = 3; stale = true; }, renderer, scene, cam };
 }

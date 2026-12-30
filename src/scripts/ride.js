@@ -10,7 +10,7 @@ export function initRide(el, getStage) {
   const $ = (s) => el.querySelector(s), tips = JSON.parse(el.dataset.tips), units = JSON.parse(el.dataset.units), km = +el.dataset.road;
   const out = { speed: $('[data-speed]'), gear: $('[data-gear]'), rpm: $('[data-rpm]'), eta: $('[data-eta]'), tip: $('[data-tip]') };
   const btn = $('[data-pedal]'), state = { speed: 0, wheel: -0.7, crank: -0.23, gear: 6 };
-  let target = 6, down = false, raf = 0, prev = 0, shown = 0, tip = 'idle', tipAt = 0, given = false;
+  let target = 6, down = false, raf = 0, prev = 0, shown = 0, tip = 'idle', tipAt = 0, given = null;
 
   /* pedalling: pointer, or space and enter while the button has focus */
   const press = (on) => { if (down === on) return; down = on; btn.classList.toggle('on', on); if (on) { wake(); sound.wake(); } };
@@ -44,7 +44,7 @@ export function initRide(el, getStage) {
   function wake() { if (!raf) { prev = performance.now(); raf = requestAnimationFrame(frame); } }
   function frame(now) {
     const dt = Math.min((now - prev) / 1000, 0.05); prev = now;
-    const stage = getStage(); if (stage && !given) { stage.setRider(state); given = true; }
+    const stage = getStage(); if (stage && stage !== given) { stage.setRider(state); given = stage; }
     // The chain takes about a third of a second to walk to the next sprocket.
     state.gear += clamp(target - state.gear, -dt * 3.6, dt * 3.6);
     const i = Math.min(Math.floor(state.gear), COGS.length - 2), cog = COGS[i] + (COGS[i + 1] - COGS[i]) * (state.gear - i), ratio = RING / cog;

@@ -44,7 +44,7 @@ const marks = Object.values(climb.marks);
 
   <section class="build" data-stage="build" data-stops="0.17,0.3,0.48,0.66,0.82,0.94" aria-labelledby="build-h">
     <div class="pin"><div class="wrap">
-      <div class="beat beat-top" data-a="0.02" data-b="0.19"><h2 class="huge" id="build-h">{t.build.title}</h2><p class="lead">{t.build.p}</p></div>
+      <div class="beat beat-top" data-a="0.075" data-b="0.19"><h2 class="huge" id="build-h">{t.build.title}</h2><p class="lead">{t.build.p}</p></div>
       {t.build.stops.map(([part, h, p], i) => <div class="beat beat-side" data-a={stops[i][0]} data-b={stops[i][1]}><h3 class="big">{h}</h3><p class="lead"><b>{part}.</b> {p}</p></div>)}
       <div class="beat beat-top" data-a="0.905" data-b="0.995"><p class="huge">{t.build.end}</p></div>
     </div></div>
