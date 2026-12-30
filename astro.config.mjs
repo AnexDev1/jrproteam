@@ -1,7 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-// On Vercel the address is the project's own one, and becomes the team's domain once that is added there.
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'jrprocyclingteam.com';
+// The address used in share links and the sitemap. On Cloudflare Pages it is the project's own .pages.dev one,
+// until SITE_HOST is set to the team's domain there.
+const { SITE_HOST, CF_PAGES_URL } = process.env;
+const host = SITE_HOST || (CF_PAGES_URL ? new URL(CF_PAGES_URL).hostname.split('.').slice(-3).join('.') : 'jrprocyclingteam.com');
 
 export default defineConfig({
   site: `https://${host}`,

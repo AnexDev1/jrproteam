@@ -27,9 +27,9 @@ Page addresses match the old site, so existing links keep working.
 
 ## Put it online
 
-The site runs on Vercel, which rebuilds it after every push to `main`. The settings are in `vercel.json`.
+The site runs on Cloudflare Pages, which rebuilds it after every push to `main` (build command `npm run build`, output folder `dist`). Security and cache headers are in `public/_headers`.
 
-To move it to jrprocyclingteam.com, add the domain to the project in Vercel, make it the main one, and redeploy.
+To move it to jrprocyclingteam.com, add the domain to the project in Cloudflare, set the build variable `SITE_HOST` to `jrprocyclingteam.com`, and redeploy.
 
 The contact form opens the visitor's own email app with the message filled in, addressed to the team. No form service or account is involved.
 
