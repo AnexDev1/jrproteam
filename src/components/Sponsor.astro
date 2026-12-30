@@ -1,19 +1,19 @@
 ---
 const { t, level = 'h2' } = Astro.props; const H = level; const s = t.sponsor;
+// The team bike, with a paint shop to try other colours on it.
 ---
-<section class="sponsor" data-stage="name" id="your-name">
+<section class="sponsor" data-stage="name" id="bike">
   <div class="sponsor-pin">
     <div class="sponsor-drag" data-drag></div>
     <div class="wrap sponsor-in">
       <div class="sponsor-text">
-        <H class="big" data-split>{s.title}</H>
+        <H class="big" data-split>{level === 'h1' ? s.h1 : s.title}</H>
         <p class="lead">{s.p}</p>
-        <div class="field"><label for="brand">{s.label}</label><input id="brand" type="text" maxlength="18" autocomplete="organization" placeholder={s.ph} aria-describedby="brand-note" /></div>
         <fieldset class="paint only-3d"><legend>{s.paint}</legend>
-          <div class="swatches">{['', '#fcdd09', '#48cba2', '#da121a', '#12181b'].map((c, i) => <button type="button" class="swatch" data-paint={c} aria-pressed={i === 0} aria-label={s.colours[i]} title={s.colours[i]} style={`--c:${c || '#2fb9ca'}`}></button>)}
+          <div class="swatches">{['', '#2fb9ca', '#fcdd09', '#da121a', '#12181b'].map((c, i) => <button type="button" class="swatch" data-paint={c} aria-pressed={i === 0} aria-label={s.colours[i]} title={s.colours[i]} style={`--c:${c || '#22bd97'}`}></button>)}
             <label class="swatch own" title={s.own}><span class="sr">{s.own}</span><input type="color" value="#7a3cff" data-own /></label></div></fieldset>
-        <div class="sponsor-row"><a class="btn" href={`${t.base}/contact`} data-brand-link>{s.a}</a><button type="button" class="link only-3d" data-save data-saved={s.saved}>{s.save}</button></div>
-        <p class="small" id="brand-note"><span class="only-3d">{s.hint} </span>{s.note}</p>
+        <div class="sponsor-row"><a class="btn" href={`${t.base}/contact`}>{s.a}</a><button type="button" class="link only-3d" data-save data-saved={s.saved}>{s.save}</button></div>
+        <p class="small only-3d">{s.hint}</p>
       </div>
     </div>
   </div>

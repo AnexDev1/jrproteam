@@ -21,7 +21,7 @@ export const en = {
     home: ['JR Pro Cycling Team | Dire Dawa, Ethiopia', 'JR Pro Cycling Team is a road cycling team in Dire Dawa, Ethiopia, founded by Olympian Jemal Rogora and his son Kiya, the 2022 national champion.'],
     team: ['The Team | JR Pro Cycling Team', 'Meet JR Pro Cycling Team in Dire Dawa: founders Jemal and Kiya Rogora, the riders, and how the team supports them every day.'],
     about: ['Our Story: Cycling in Dire Dawa | JR Pro Cycling Team', 'From a golden decade to almost 35 years of silence, and back. The story of cycling in Dire Dawa, Ethiopia.'],
-    partners: ['Partners and Sponsorship | JR Pro Cycling Team', 'Meet the partners on our kit, and see your own name on the JR team bike.'],
+    partners: ['Partners and Sponsorship | JR Pro Cycling Team', 'Meet the partners behind JR Pro Cycling Team: our Guerciotti team bike in 3D, and every name on the kit.'],
     contact: ['Contact | JR Pro Cycling Team', 'Contact JR Pro Cycling Team in Dire Dawa, Ethiopia about sponsorship, press or riding for the team.'],
   },
   hero: {
@@ -72,10 +72,10 @@ export const en = {
     tips: { idle: 'Press and hold to start riding.', good: 'Good rhythm. Keep going.', up: 'Legs spinning out. Shift to a harder gear.', down: 'Too heavy. Shift to an easier gear.', coast: 'Coasting. The wheels roll on, the cranks rest.' }, units: { h: 'h', m: 'min' },
   },
   sponsor: {
-    title: 'See your name on the bike', p: 'Type your company name, pick its colour and watch it go on.', label: 'Company name', ph: 'Your company', a: 'Talk to us about it',
-    hint: 'Drag the bike to turn it.', note: 'A preview to start the conversation. Final placement is agreed with the team.', paint: 'Bike colour', colours: ['Team aqua', 'Sun yellow', 'Mint', 'Red', 'Black'], own: 'Your colour', save: 'Save the picture', saved: 'Picture saved', max: 'Up to 18 characters',
+    title: 'This is our bike', h1: 'Our partners keep us rolling', p: 'The Guerciotti our team rides, rebuilt here part by part. Turn it around, then try it in another colour.', a: 'Partner with us',
+    hint: 'Drag the bike to turn it.', paint: 'Bike colour', colours: ['Guerciotti green', 'Team aqua', 'Sun yellow', 'Red', 'Black'], own: 'Your colour', save: 'Save the picture', saved: 'Picture saved',
   },
-  partners: { title: 'They ride with us', p: 'Seven partners already carry the team. You can find every one of them on the kit.', hint: 'Pick a name to find it, or drag the jersey to turn it.', back: 'Back of the JR jersey with the team partners’ names', kit: 'Your name rides with them', shots: ['The back of the JR jersey, with partner names', 'Close view of the JR jersey and gloves', 'The team shorts, with partner names', 'A rider pulling up a white team sock'] },
+  partners: { title: 'They ride with us', p: 'Seven of our partners are on the kit. The eighth, Guerciotti, is the bike under us.', hint: 'Pick a name to find it, or drag the jersey to turn it.', back: 'Back of the JR jersey with the team partners’ names', kit: 'Your name rides with them', shots: ['The back of the JR jersey, with partner names', 'Close view of the JR jersey and gloves', 'The team shorts, with partner names', 'A rider pulling up a white team sock'] },
   faq: {
     title: 'Good questions',
     list: [
@@ -114,7 +114,7 @@ export const en = {
     title: 'Talk to us', p: 'Sponsorship, equipment, press, or riding for the team. We read everything.',
     fName: 'Your name', fEmail: 'Your email', fTopic: 'What is it about?', topics: ['Sponsorship', 'Riding for the team', 'Press', 'Something else'], fMsg: 'Message', send: 'Send message',
     sending: 'Sending…', ok: 'Thank you. Your message has been sent.', bad: 'The message could not be sent. Please email or call us instead.', need: 'Please fill in your name, a valid email address and a message.',
-    email: 'Email', phone: 'Phone', follow: 'Follow', where: 'Dire Dawa, Ethiopia', bikeMsg: (n) => `Hello, I would like to talk about putting ${n} on the JR team bike.`,
+    email: 'Email', phone: 'Phone', follow: 'Follow', where: 'Dire Dawa, Ethiopia',
   },
   foot: { made: 'Dire Dawa, Ethiopia', top: 'Back to top' },
   notFound: ['Wrong turn', 'This road does not go anywhere. Let’s get you back.', 'Back to the start'],
@@ -127,7 +127,7 @@ export const am = {
     home: ['ጄአር ፕሮ ሳይክሊንግ ቡድን | ድሬዳዋ፣ ኢትዮጵያ', 'ጄአር ፕሮ ሳይክሊንግ ቡድን በድሬዳዋ፣ ኢትዮጵያ የሚገኝ የብስክሌት ቡድን ነው፤ በኦሎምፒክ ተሳታፊው ጀማል ሮጎራና በልጁ ኪያ የተመሰረተ።'],
     team: ['ቡድኑ | ጄአር ፕሮ ሳይክሊንግ ቡድን', 'ጄአር ፕሮ ሳይክሊንግ ቡድንን ይተዋወቁ፦ መስራቾቹ ጀማልና ኪያ ሮጎራ፣ ተወዳዳሪዎቹና ቡድኑ የሚደግፍበት መንገድ።'],
     about: ['ታሪካችን፦ የድሬዳዋ ብስክሌት | ጄአር ፕሮ', 'የድሬዳዋ የብስክሌት ታሪክ፦ ከወርቃማው አስርት ዓመት እስከ ዛሬው ትንሳኤ።'],
-    partners: ['አጋሮችና ደጋፊዎች | ጄአር ፕሮ ሳይክሊንግ ቡድን', 'በትጥቃችን ላይ ያሉ አጋሮች፤ የእርስዎንም ስም በቡድኑ ብስክሌት ላይ ይመልከቱ።'],
+    partners: ['አጋሮችና ደጋፊዎች | ጄአር ፕሮ ሳይክሊንግ ቡድን', 'በትጥቃችን ላይ ያሉ አጋሮችና የቡድኑ ጉዌርቾቲ ብስክሌት በ3D።'],
     contact: ['ያግኙን | ጄአር ፕሮ ሳይክሊንግ ቡድን', 'ስለ አጋርነት፣ ፕሬስ ወይም ቡድኑን ስለመቀላቀል ጄአር ፕሮ ሳይክሊንግ ቡድንን ያግኙ።'],
   },
   hero: { h1: ['ቀጣዩን ትውልድ', 'እንገነባለን'], p: 'በድሬዳዋ፣ ኢትዮጵያ የሚገኝ የብስክሌት ቡድን፤ በኦሎምፒክ ተሳታፊና በልጁ የተመሰረተ።', a: 'አጋር ይሁኑ', b: 'ዳገቱን ይውጡ' },
@@ -170,8 +170,8 @@ export const am = {
     title: 'እስቲ ይንዱት', p: 'እያንዳንዱ ጥርስ፣ የሰንሰለት ማያያዣና ፑሊ እንደ እውነተኛው ብስክሌት ይሠራል። ለመንዳት ተጭነው ይያዙ፣ ከዚያ ማርሽ ይቀይሩ።', pedal: 'ለመንዳት ተጭነው ይያዙ', kmh: 'ኪ.ሜ/ሰዓት', gear: 'ማርሽ', easier: 'ቀላል ማርሽ', harder: 'ከባድ ማርሽ', cadence: 'የፔዳል ዙር', rpm: 'በደቂቃ', eta: 'በዚህ ፍጥነት ከድሬዳዋ እስከ ቁሉቢ', sound: 'እውነተኛ የብስክሌት ድምፅ',
     tips: { idle: 'አዝራሩን ተጭነው ይያዙ።', good: 'ጥሩ ፍጥነት ነው። ይቀጥሉ።', up: 'እግር በጣም ፈጠነ። ወደ ከባድ ማርሽ ይቀይሩ።', down: 'በጣም ከባድ ነው። ወደ ቀላል ማርሽ ይቀይሩ።', coast: 'ጎማዎቹ ይሽከረከራሉ፣ ፔዳሉ አርፏል።' }, units: { h: 'ሰዓት', m: 'ደቂቃ' },
   },
-  sponsor: { title: 'ስምዎን በብስክሌቱ ላይ ይመልከቱ', p: 'የድርጅትዎን ስም ይጻፉ፣ ቀለሙን ይምረጡ፤ በብስክሌቱ ላይ ይታያል።', label: 'የድርጅት ስም', ph: 'የእርስዎ ድርጅት', a: 'ስለ አጋርነት ያነጋግሩን', hint: 'ብስክሌቱን ለማዞር ይጎትቱት።', note: 'ይህ ለውይይት መነሻ የሚሆን ማሳያ ነው። የመጨረሻው ቦታ ከቡድኑ ጋር ይወሰናል።', paint: 'የብስክሌቱ ቀለም', colours: ['የቡድኑ ሰማያዊ', 'ቢጫ', 'አረንጓዴ', 'ቀይ', 'ጥቁር'], own: 'የራስዎ ቀለም', save: 'ምስሉን ያስቀምጡ', saved: 'ምስሉ ተቀምጧል', max: 'እስከ 18 ፊደላት' },
-  partners: { title: 'አብረውን የሚጓዙ', p: 'ሰባት አጋሮች ቡድኑን ይደግፋሉ። ሁሉንም በትጥቃችን ላይ ያገኟቸዋል።', hint: 'ስም ይምረጡ፣ ማሊያው ላይ ይታያል። ለማዞር ማሊያውን ይጎትቱት።', back: 'የጄአር ማሊያ ጀርባ ከአጋሮች ስም ጋር', kit: 'ስምዎ አብሯቸው ይጓዛል', shots: ['የአጋሮች ስም ያለበት የማሊያ ጀርባ', 'የጄአር ማሊያና ጓንት በቅርበት', 'የአጋሮች ስም ያለበት የቡድኑ ቁምጣ', 'ነጭ የቡድን ካልሲ የሚያስተካክል ብስክሌተኛ'] },
+  sponsor: { title: 'ብስክሌታችን ይህ ነው', h1: 'አጋሮቻችን ያንቀሳቅሱናል', p: 'ቡድናችን የሚጋልበው ጉዌርቾቲ ብስክሌት ነው። ያዙሩት፣ በሌላ ቀለምም ይሞክሩት።', a: 'አጋር ይሁኑ', hint: 'ብስክሌቱን ለማዞር ይጎትቱት።', paint: 'የብስክሌቱ ቀለም', colours: ['የጉዌርቾቲ አረንጓዴ', 'የቡድኑ ሰማያዊ', 'ቢጫ', 'ቀይ', 'ጥቁር'], own: 'የራስዎ ቀለም', save: 'ምስሉን ያስቀምጡ', saved: 'ምስሉ ተቀምጧል' },
+  partners: { title: 'አብረውን የሚጓዙ', p: 'ሰባቱን አጋሮቻችንን በትጥቃችን ላይ ያገኟቸዋል። ስምንተኛው ጉዌርቾቲ፣ የምንጋልበው ብስክሌት ነው።', hint: 'ስም ይምረጡ፣ ማሊያው ላይ ይታያል። ለማዞር ማሊያውን ይጎትቱት።', back: 'የጄአር ማሊያ ጀርባ ከአጋሮች ስም ጋር', kit: 'ስምዎ አብሯቸው ይጓዛል', shots: ['የአጋሮች ስም ያለበት የማሊያ ጀርባ', 'የጄአር ማሊያና ጓንት በቅርበት', 'የአጋሮች ስም ያለበት የቡድኑ ቁምጣ', 'ነጭ የቡድን ካልሲ የሚያስተካክል ብስክሌተኛ'] },
   faq: {
     title: 'ብዙ ጊዜ የሚጠየቁ ጥያቄዎች',
     list: [
@@ -207,7 +207,7 @@ export const am = {
   contact: {
     title: 'ያግኙን', p: 'ጥያቄ፣ አጋርነት ወይም ፕሬስ፤ ይጻፉልን።', fName: 'ስምዎ', fEmail: 'ኢሜይልዎ', fTopic: 'ስለ ምንድን ነው?', topics: ['አጋርነት', 'ቡድኑን መቀላቀል', 'ፕሬስ', 'ሌላ'], fMsg: 'መልዕክት', send: 'መልዕክት ላክ',
     sending: 'በመላክ ላይ…', ok: 'እናመሰግናለን። መልዕክትዎ ተልኳል።', bad: 'መልዕክቱ አልተላከም። እባክዎ በኢሜይል ወይም በስልክ ያግኙን።', need: 'እባክዎ ስምዎን፣ ትክክለኛ ኢሜይልዎንና መልዕክትዎን ይሙሉ።',
-    email: 'ኢሜይል', phone: 'ስልክ', follow: 'ይከተሉን', where: 'ድሬዳዋ፣ ኢትዮጵያ', bikeMsg: (n) => `ሰላም፣ ${n} በቡድኑ ብስክሌት ላይ ስለማስቀመጥ ማነጋገር እፈልጋለሁ።`,
+    email: 'ኢሜይል', phone: 'ስልክ', follow: 'ይከተሉን', where: 'ድሬዳዋ፣ ኢትዮጵያ',
   },
   foot: { made: 'ድሬዳዋ፣ ኢትዮጵያ', top: 'ወደ ላይ' },
   notFound: en.notFound,

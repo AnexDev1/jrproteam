@@ -47,7 +47,7 @@ The contact form uses Netlify Forms. Turn on form detection in the Netlify site 
 - `scripts/bake-jersey.mjs`: shapes and drapes the cloth into `public/jersey.bin` (about 12 seconds). Only needed if you change the cut.
 
 ## Paint shop (bike colour and saved picture)
-The colours are in `src/components/Sponsor.astro`, the picture is drawn in `src/scripts/paintshop.js`. Nothing a visitor types or picks leaves their device unless they save, share or send it.
+The colours are in `src/components/Sponsor.astro`, the picture is drawn in `src/scripts/paintshop.js`. Colours only change the front half of the frame, as on the real bike; the back stays black. The lettering on the bike is in `src/three/marks.js`, redrawn from photos.
 
 ## Studio light
 `public/studio-light.bin` is the studio's reflections, worked out once and saved. If you change the lamps in `studioEnv()` in `src/three/stage.js`, this file no longer matches: delete it and the site makes the light on each visit instead (slower to start).

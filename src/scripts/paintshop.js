@@ -1,4 +1,4 @@
-// Paint shop: try a colour on the bike, then keep a picture of it with your company's name.
+// Paint shop: try a colour on the bike, then keep a picture of it with the team's name.
 import { box, fill } from '../data/logo.js';
 
 const W = 1600, H = 1600, FONT = '"Anybody Variable", "Noto Sans Ethiopic Variable", "Noto Sans Ethiopic", "Arial Black", sans-serif';
@@ -18,7 +18,7 @@ function poster(bike, name) {
   return new Promise((r) => c.toBlob(r, 'image/png'));
 }
 
-export function initPaint(brand, getStage) {
+export function initPaint(getStage) {
   const all = [...document.querySelectorAll('[data-paint]')], own = document.querySelector('[data-own]'), save = document.querySelector('[data-save]'); if (!all.length) return;
   let colour = null;
   const choose = (c, el) => { colour = c || null; all.forEach((b) => b.setAttribute('aria-pressed', b === el)); own.parentElement.classList.toggle('on', el === own); if (el === own) own.parentElement.style.setProperty('--c', c); getStage()?.setPaint(colour); };
@@ -29,8 +29,8 @@ export function initPaint(brand, getStage) {
   save.addEventListener('click', async () => {
     const stage = getStage(); if (!stage) return; save.disabled = true;
     try {
-      const name = brand.value.trim().toUpperCase() || 'JR PRO CYCLING', blob = await poster(stage.still(W, 1000), name);
-      const file = new File([blob], `jr-pro-${name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-')}.png`, { type: 'image/png' });
+      const blob = await poster(stage.still(W, 1000), 'JR PRO CYCLING');
+      const file = new File([blob], 'jr-pro-guerciotti.png', { type: 'image/png' });
       if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] });
       else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
       save.textContent = save.dataset.saved; clearTimeout(back); back = setTimeout(() => { save.textContent = label; }, 2600);

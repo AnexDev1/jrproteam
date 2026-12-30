@@ -26,13 +26,13 @@ export function initRide(el, getStage) {
   shifts.forEach((b) => b.addEventListener('click', () => { const n = clamp(target + +b.dataset.shift, 0, COGS.length - 1); if (n === target) return; target = n; show(); sound.shift(); wake(); }));
   show();
 
-  /* the real sound of a hub and chain, off until asked for */
+  /* The real sound of a hub and chain. Nothing is loaded or played until the visitor presses the sound button, and it always starts switched off. */
   const sound = (() => {
     let ctx, hub, on = false; const b = $('[data-sound]');
     b.addEventListener('click', async () => {
-      on = !on; b.setAttribute('aria-pressed', on); if (!on) { ctx?.suspend(); return; }
+      on = !on; b.setAttribute('aria-pressed', on); if (!on) { hub?.quiet(); ctx?.suspend(); return; }
       if (!ctx) { ctx = new AudioContext(); ctx.resume(); try { hub = createHub(ctx, await loadHub(ctx)); } catch (e) { console.warn('sound unavailable', e); ctx.close(); ctx = null; on = false; b.setAttribute('aria-pressed', false); return; } }
-      if (on) { await ctx.resume(); if (!state.speed) hub.hello(); }
+      if (on) { hub.quiet(); await ctx.resume(); if (!on) { ctx.suspend(); return; } if (!state.speed) hub.hello(); }
     });
     document.addEventListener('visibilitychange', () => { if (ctx && on) document.hidden ? ctx.suspend() : ctx.resume(); });
     return { wake() { if (on && ctx?.state === 'suspended') ctx.resume(); }, set(v, rpm, pedalling) { if (on && hub) hub.set(v, rpm, pedalling); }, shift() { if (on && hub) hub.shift(); } };

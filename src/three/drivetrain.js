@@ -7,7 +7,7 @@ import { paint, PITCH, pitchR, plate, windows, sprocketShape, slab, aim, bolt, t
 
 const TAU = Math.PI * 2, V = (x, y, z) => new THREE.Vector3(x, y, z);
 export { RING, COGS };
-const RING_Z = 0.0435, PULLEY = 12, CAGE = 0.083, HANGER = [-0.4085, 0.3185, 0.0665];
+const RING_Z = 0.0435, PULLEY = 12, LOWER = 17, CAGE = 0.083, HANGER = [-0.4085, 0.3185, 0.0665];
 const cogZ = (g) => 0.0255 + g * 0.00245;
 const lerpCog = (g) => { const i = Math.min(Math.floor(g), COGS.length - 2), f = g - i; return COGS[i] + (COGS[i + 1] - COGS[i]) * f; };
 
@@ -29,45 +29,48 @@ export function around(c, text, r, mid, px, font, fill) {
 }
 
 /** A generator: it pauses between parts so the page stays smooth while the bike is being made. */
-export function* buildDrivetrain({ hi, S, mat, G, font, drawLogo }) {
+export function* buildDrivetrain({ hi, S, mat, G, font }) {
   const M = (g, m) => new THREE.Mesh(Array.isArray(g) ? merge(g) : g, m);
   const steel = (o) => new THREE.MeshStandardMaterial({ metalness: 1, roughness: 0.34, ...o });
   const tex = hi ? 2048 : 1024;
-  const ringTex = machined(0.24, tex, '#b4bdc1', (c, k) => {
-    for (let i = 0; i < 4; i++) around(c, i % 2 ? '52-36T' : 'JR PRO', 0.0962 * k, 0.35 + (i * TAU) / 4, 0.0052 * k, font, '#141d21');
+  const ringTex = machined(0.24, tex, '#1b1f21', (c, k) => {
+    for (let i = 0; i < 4; i++) around(c, i % 2 ? 'X 110-12' : 'SPECIALITES T.A.', 0.0855 * k, 0.35 + (i * TAU) / 4, 0.0072 * k, font, '#e6ebeb');
   });
   yield; const cogTex = machined(0.16, tex / 2, '#c3cacd'); yield; const tiTex = machined(0.16, tex / 2, '#8d979b'); yield;
   const m = {
-    ring: steel({ map: ringTex, roughness: 0.3 }),
+    ring: steel({ map: ringTex, roughness: 0.36, metalness: 0.55 }),
     cog: steel({ map: cogTex, roughness: 0.27 }),
     ti: steel({ map: tiTex, roughness: 0.42 }),
     link: steel({ color: '#d3d9db', roughness: 0.22 }), inner: steel({ color: '#8e989c', roughness: 0.3 }),
-    anod: steel({ color: '#1a2226', roughness: 0.36, metalness: 0.85 }), pulley: steel({ color: '#2fae88', roughness: 0.34, metalness: 0.75 }),
-    fd: steel({ color: '#aeb7ba', roughness: 0.26 }), grey: steel({ color: '#59656a', roughness: 0.34, metalness: 0.9 }),
+    arm: steel({ color: '#3a4145', roughness: 0.27, metalness: 0.7 }), anod: steel({ color: '#1a2226', roughness: 0.36, metalness: 0.85 }), pulley: steel({ color: '#a3aa9c', roughness: 0.4, metalness: 0.55 }),
+    fd: steel({ color: '#3a4143', roughness: 0.3 }), grey: steel({ color: '#59656a', roughness: 0.34, metalness: 0.9 }),
   };
 
   /* ---------- crankset ---------- */
   const crank = new THREE.Group(); crank.position.set(G.bb[0], G.bb[1], 0);
-  const big = plate(sprocketShape(RING, 0.0885, hi), 0.0021, RING_Z, 0.00035, hi ? 40 : 24);
+  const big = plate(sprocketShape(RING, 0.0745, hi), 0.0021, RING_Z, 0.00035, hi ? 40 : 24);
   const small = plate(sprocketShape(INNER, 0.0585, hi), 0.0021, 0.0362, 0.00035, hi ? 32 : 20);
   yield;
   const ANG = [-0.62, 0.62, Math.PI - 0.72, Math.PI + 0.72].map((a) => a - Math.PI / 2), P = (r, a, z) => [Math.cos(a) * r, Math.sin(a) * r, z];
   const spider = [], bolts = [], pins = [];
   for (const a of ANG) {
-    spider.push(slab(P(0.012, a, 0.0525), P(0.058, a, 0.0495), 0.0135, 0.0092, 0.0065, { bev: 0.0014 }), slab(P(0.055, a, 0.0488), P(0.0885, a, 0.0466), 0.0092, 0.0068, 0.0042, { bev: 0.0011 }));
+    spider.push(slab(P(0.012, a, 0.0525), P(0.058, a, 0.0495), 0.0165, 0.0125, 0.0065, { bev: 0.0016 }), slab(P(0.055, a, 0.0488), P(0.0885, a, 0.0466), 0.0125, 0.0085, 0.0042, { bev: 0.0011 }));
     spider.push(slab(P(0.05, a, 0.0388), P(0.064, a, 0.0388), 0.0072, 0.006, 0.003, { bev: 0.0004 })); // tabs that carry the inner ring
     bolts.push(bolt(P(0.0565, a, 0.0522), 0.0052, 0.0022, 1, hi ? 20 : 12));
     if (hi) bolts.push(bolt(P(0.0885, a, 0.0486), 0.0024, 0.0009, 1, 12));
   }
   // Shift pins and ramps on the inside of the big ring lift the chain up from the small one.
   for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU + 0.18, g = cyl(0.0019, 0.0034, 10); g.translate(...P(0.0968, a, RING_Z - 0.0004)); pins.push(g); }
-  const arm = loft([[0, 0.0178, 0.0586, 0.0035, 0.004], [0, 0.0166, 0.0586, 0.0075, 0.0095], [0, 0.0125, 0.0586, 0.0094, 0.0152], [0, 0.0, 0.0588, 0.0098, 0.0195], [0, -0.03, 0.0595, 0.0088, 0.0172], [0, -0.08, 0.0632, 0.0075, 0.0138], [0, -0.135, 0.0672, 0.0072, 0.0128], [0, -0.1725, 0.0702, 0.0074, 0.0138], [0, -0.1865, 0.0708, 0.005, 0.0075]], { seg: S(26), rad: S(22), exp: 3.2 });
+  const arm = loft([[0, 0.0178, 0.0586, 0.0035, 0.004], [0, 0.0166, 0.0586, 0.0075, 0.0095], [0, 0.0125, 0.0586, 0.0094, 0.0152], [0, 0.0, 0.0588, 0.0098, 0.0195], [0, -0.03, 0.0595, 0.0088, 0.0182], [0, -0.08, 0.0632, 0.0075, 0.0155], [0, -0.135, 0.0672, 0.0072, 0.0142], [0, -0.1725, 0.0702, 0.0074, 0.0146], [0, -0.1865, 0.0708, 0.005, 0.0075]], { seg: S(26), rad: S(22), exp: 3.2 });
   const armL = mirrorZ(arm); armL.rotateZ(Math.PI);
   const eye = (s) => { const g = cyl(0.0088, 0.0162, S(22)); g.translate(0, -0.1725 * s, 0.0702 * s); return g; };
   const cap = lathe([[0.0125, 0], [0.0125, 0.0018], [0.0112, 0.0026], [0.0082, 0.0026], [0.0078, 0.001], [0.00001, 0.001]], S(28)); cap.translate(0, 0, 0.0678);
   const splines = []; for (let i = 0; i < 12; i++) { const g = cyl(0.0009, 0.0018, 6); g.translate(...P(0.0078, (i / 12) * TAU, 0.0694)); splines.push(g); }
   const pinch = [-0.018, -0.03].map((y) => { const g = bolt([0, 0, 0], 0.0034, 0.0025, 1, 12); g.rotateY(-Math.PI / 2); g.translate(-0.0165, -y, -0.0592); return g; });
-  crank.add(M([big, ...pins], m.ring), M(small, m.ring), M([...spider, arm, armL, cyl(0.0148, 0.112, S(28))], mat.gloss), M([...bolts, ...pinch, eye(1), eye(-1)], m.link), M([cap, mirrorZ(cap)], m.pulley), M(splines, m.anod));
+  const print = (text, w, h, px, fill) => { const cv = document.createElement('canvas'); cv.width = 512; cv.height = Math.round((512 * h) / w); const c = cv.getContext('2d'); c.font = `800 ${px}px ${font}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = fill; c.fillText(text, 256, cv.height * 0.54, 500);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false })); };
+  const armText = print('DURA-ACE', 0.08, 0.0135, 72, '#cfd6d8'); armText.geometry.rotateZ(-Math.PI / 2); armText.geometry.rotateX(-0.074); armText.geometry.translate(0, -0.085, 0.0714);
+  crank.add(armText, M([big, ...pins], m.ring), M(small, m.ring), M([...spider, arm, armL, cyl(0.0148, 0.112, S(28))], m.arm), M([...bolts, ...pinch, eye(1), eye(-1)], m.link), M([cap, mirrorZ(cap)], m.anod), M(splines, m.anod));
 
   yield;
   /* ---------- pedals ---------- */
@@ -113,24 +116,24 @@ export function* buildDrivetrain({ hi, S, mat, G, font, drawLogo }) {
 
   yield;
   /* ---------- rear derailleur ---------- */
-  const mech = new THREE.Group(), pulleyShape = () => windows(sprocketShape(PULLEY, 0.0042, hi), 6, 0.0085, 0.0178, 0.0034, { twist: 0.5, seg: 5 });
-  const pulley = () => { const g = new THREE.Group(); g.add(M(plate(pulleyShape(), 0.0022, 0, 0.0003), m.pulley), M([cyl(0.0066, 0.0046, 20)], m.link)); return g; };
-  const pu1 = pulley(), pu2 = pulley();
+  const mech = new THREE.Group(), pulleyShape = (n) => windows(sprocketShape(n, 0.0042, hi), n > PULLEY ? 5 : 6, 0.0085, pitchR(n) - 0.0068, 0.0034, { twist: 0.5, seg: 5 });
+  const pulley = (n) => { const g = new THREE.Group(); g.add(M(plate(pulleyShape(n), 0.0022, 0, 0.0003), m.pulley), M([cyl(0.0066, 0.0046, 20)], m.link)); return g; };
+  const pu1 = pulley(PULLEY), pu2 = pulley(LOWER);
   const cage = new THREE.Group(); // built with the upper pulley at the origin and the lower one along +x
   const O = [0, 0, 0.0062], E = [CAGE, 0, 0.0058];
-  cage.add(M([slab(O, E, 0.0128, 0.0112, 0.0017, { bev: 0.0005, holes: [[0.3, 0.42, 0.0048], [0.56, 0.7, 0.0044]] })], mat.gloss),
+  cage.add(M([slab(O, E, 0.0098, 0.0115, 0.0017, { bev: 0.0005 })], mat.gloss),
     M([slab([0, 0, -0.0056], [CAGE, 0, -0.0052], 0.0112, 0.0106, 0.0015, { bev: 0.0004, holes: [[0.3, 0.7, 0.005]] })], m.anod),
     M([bolt([0, 0, 0.007], 0.0046, 0.0022, 1, 18), bolt([CAGE, 0, 0.0066], 0.0046, 0.0022, 1, 18), bolt([0, 0, -0.0064], 0.0038, 0.0014, -1), bolt([CAGE, 0, -0.006], 0.0038, 0.0014, -1)], m.link));
+  const cageText = print('ceramicspeed', 0.062, 0.0115, 74, '#eef2f2'); cageText.geometry.rotateZ(Math.PI); cageText.geometry.translate(CAGE * 0.5, 0, 0.0078); cage.add(cageText);
   const knuckle = new THREE.Group();
   knuckle.add(M([lathe([[0.0115, 0], [0.0142, 0.0014], [0.0142, 0.0068], [0.0128, 0.0088], [0.0088, 0.0095], [0.00001, 0.0095]], S(28))], mat.gloss)); knuckle.children.forEach((k) => { k.position.z = 0.0078; });
   // Two moving bones: the body that hangs from the frame, and the parallelogram below it.
   const L1 = 0.03, L2 = 0.0585;
   const bone1 = new THREE.Group(), bone2 = new THREE.Group();
-  bone1.add(M([slab([0, 0, 0], [L1, 0, 0], 0.0128, 0.0118, 0.0135, { bev: 0.0028, n: 12 }), slab([0.002, 0.0, 0.0075], [L1 - 0.002, 0, 0.0075], 0.0085, 0.0075, 0.004, { bev: 0.0014, n: 10 })], mat.gloss),
+  bone1.add(M([slab([0, 0, 0], [L1, 0, 0], 0.0145, 0.0135, 0.0135, { bev: 0.0028, n: 12 }), slab([0.002, 0.0, 0.0075], [L1 - 0.002, 0, 0.0075], 0.0085, 0.0075, 0.004, { bev: 0.0014, n: 10 })], mat.gloss),
     M([bolt([0, 0, 0.009], 0.0056, 0.0024, 1, 20), bolt([L1, 0, 0.0085], 0.0036, 0.0018, 1, 14)], m.link));
-  const badge = new THREE.Mesh(new THREE.PlaneGeometry(0.02, 0.0105), mechBadge(font, drawLogo)); badge.position.set(L2 * 0.5, 0, 0.0092);
-  bone2.add(M([slab([0, 0, 0.0062], [L2, 0, 0.0062], 0.0108, 0.0098, 0.0046, { bev: 0.0018, n: 14 })], m.grey), M([slab([0, 0, -0.0052], [L2, 0, -0.0052], 0.0086, 0.0082, 0.003, { bev: 0.0009 }), slab([0.006, 0, 0], [0.026, 0, 0], 0.0078, 0.0068, 0.009, { bev: 0.002 })], m.anod),
-    M([bolt([L2, 0, 0.0083], 0.0048, 0.002, 1, 18), ...[0.0075, -0.0075].map((y) => { const g = cyl(0.0016, 0.013, 8); g.translate(0.005, y * 0.7, 0); return g; })], m.link), badge);
+  bone2.add(M([slab([0, 0, 0.0062], [L2, 0, 0.0062], 0.0138, 0.0118, 0.0052, { bev: 0.0018, n: 14 })], m.grey), M([slab([0, 0, -0.0052], [L2, 0, -0.0052], 0.0086, 0.0082, 0.003, { bev: 0.0009 }), slab([0.006, 0, 0], [0.026, 0, 0], 0.0078, 0.0068, 0.009, { bev: 0.002 })], m.anod),
+    M([bolt([L2, 0, 0.0083], 0.0048, 0.002, 1, 18), ...[0.0075, -0.0075].map((y) => { const g = cyl(0.0016, 0.013, 8); g.translate(0.005, y * 0.7, 0); return g; })], m.link));
   const hanger = M([slab([G.rear[0], G.rear[1] - 0.004, 0.0655], HANGER, 0.0105, 0.0085, 0.0062, { bev: 0.0012 })], m.anod);
   const wire = M(tube([[-0.345, 0.3205, 0.062], [-0.356, 0.3135, 0.066], [-0.374, 0.309, 0.07], [-0.394, 0.3105, 0.0715], [-0.405, 0.3165, 0.071]], 0.0013, 18, 7), mat.rubber);
   mech.add(pu1, pu2, cage, knuckle, bone1, bone2, hanger, wire);
@@ -157,7 +160,7 @@ export function* buildDrivetrain({ hi, S, mat, G, font, drawLogo }) {
   const a3 = [0, 0, 0], b3 = [0, 0, 0], D = V(0, 0, 0);
   const spin = { cas: 0, p1: 0, p2: 0 }; let path, phi = -1.78, solved = null, last = null;
   const route = (t, z, f) => { const x = -0.396, y = G.rear[1] - pitchR(t) - 0.009 - pitchR(PULLEY);
-    return chainPath([[...G.bb, RING_Z, RING, 1], [...G.rear, z, t, 1], [x, y, z, PULLEY, -1], [x + CAGE * Math.cos(f), y + CAGE * Math.sin(f), z, PULLEY, 1]]); };
+    return chainPath([[...G.bb, RING_Z, RING, 1], [...G.rear, z, t, 1], [x, y, z, PULLEY, -1], [x + CAGE * Math.cos(f), y + CAGE * Math.sin(f), z, LOWER, 1]]); };
   /** Finds the cage angle that leaves no slack, then hangs the derailleur from the frame to match. */
   function solve(gear) {
     if (gear === solved) return; solved = gear;
@@ -182,7 +185,7 @@ export function* buildDrivetrain({ hi, S, mat, G, font, drawLogo }) {
     crank.rotation.z = angle;
     // Rollers sit in the seats of the big ring, so the ring alone sets where the chain is.
     const d0 = (angle - path.arcs[0].a0) * pitchR(RING);
-    spin.cas = mesh(1, Math.round(t), d0, spin.cas, (da * RING) / t); spin.p1 = mesh(2, PULLEY, d0, spin.p1, (-da * RING) / PULLEY); spin.p2 = mesh(3, PULLEY, d0, spin.p2, (da * RING) / PULLEY);
+    spin.cas = mesh(1, Math.round(t), d0, spin.cas, (da * RING) / t); spin.p1 = mesh(2, PULLEY, d0, spin.p1, (-da * RING) / PULLEY); spin.p2 = mesh(3, LOWER, d0, spin.p2, (da * RING) / LOWER);
     cassette.rotation.z = spin.cas; pu1.rotation.z = spin.p1; pu2.rotation.z = spin.p2;
     path.at(d0, a3);
     for (let i = 0; i < LINKS; i++) {
@@ -197,10 +200,4 @@ export function* buildDrivetrain({ hi, S, mat, G, font, drawLogo }) {
     pedR.position.set(G.bb[0] + s * l, G.bb[1] - c * l, 0); pedL.position.set(G.bb[0] - s * l, G.bb[1] + c * l, 0);
   }
   return { crank, cassette, chain: [cO, cI], mech, mechF, pedals: [pedR, pedL], drive, m, chosen: () => ({ phi, total: path.total / PITCH }) };
-}
-
-function mechBadge(font, drawLogo) {
-  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 134; const c = cv.getContext('2d');
-  drawLogo(c, 128, 67, 120, '#e9f6f6'); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  return new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false });
 }

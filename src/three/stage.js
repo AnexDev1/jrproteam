@@ -18,15 +18,15 @@ const poses = (tall) => {
     hero: [[0, P(tall ? { yaw: 20, pitch: 5, fit: 1.88, oy: 0.005 } : { yaw: 20, pitch: 4, fit: 3.25, ox: 0.07, oy: -0.085 })],
       [1, P(tall ? { yaw: 32, pitch: 9, fit: 2.0, oy: 0.02 } : { yaw: 34, pitch: 8, fit: 3.1, oy: -0.02 })]],
     build: [[0, P(tall ? { yaw: 32, pitch: 9, fit: 2.0, oy: 0.02 } : { yaw: 34, pitch: 8, fit: 3.1, oy: -0.02 })],
-      [0.15, P({ yaw: 34, pitch: 13, fit: tall ? 3.05 : 4.5, ty: 0.48, tz: 0.12, explode: 1, shadow: 0, ox: tall ? -0.02 : 0.14, oy: tall ? -0.12 : -0.13 })],
+      [0.15, P({ yaw: 34, pitch: 13, fit: tall ? 3.05 : 4.5, ty: 0.48, tz: 0.12, explode: 1, shadow: 0, ox: tall ? -0.02 : 0.165, oy: tall ? -0.12 : -0.13 })],
       [0.25, P({ yaw: 16, pitch: 6, fit: 1.12 * wide, tx: 0.13, ty: 0.55, explode: 1, shadow: 0, ...side })],
       [0.36, P({ yaw: 26, pitch: 8, fit: 1.06 * wide, tx: 0.13, ty: 0.55, explode: 1, shadow: 0, ...side })],
       [0.44, P({ yaw: -30, pitch: 13, fit: 1.0 * wide, tx: -0.16, ty: 0.14, tz: 0.36, explode: 1, shadow: 0, ...side })],
       [0.54, P({ yaw: -16, pitch: 10, fit: 0.94 * wide, tx: -0.16, ty: 0.14, tz: 0.36, explode: 1, shadow: 0, ...side })],
       [0.62, P({ yaw: 52, pitch: 6, fit: 0.98 * wide, tx: 1.14, ty: 0.32, tz: -0.04, explode: 1, shadow: 0, ...side })],
       [0.71, P({ yaw: 40, pitch: 4, fit: 0.94 * wide, tx: 1.14, ty: 0.32, tz: -0.04, explode: 1, shadow: 0, ...side })],
-      [0.78, P({ yaw: 58, pitch: 26, fit: 0.72 * wide, tx: 0.66, ty: 1.02, explode: 1, shadow: 0, ...side })],
-      [0.86, P({ yaw: 44, pitch: 20, fit: 0.7 * wide, tx: 0.66, ty: 1.02, explode: 1, shadow: 0, ...side })],
+      [0.78, P({ yaw: 58, pitch: 26, fit: 0.72 * wide, tx: 0.69, ty: 1.055, explode: 1, shadow: 0, ...side })],
+      [0.86, P({ yaw: 44, pitch: 20, fit: 0.7 * wide, tx: 0.69, ty: 1.055, explode: 1, shadow: 0, ...side })],
       [0.94, P({ yaw: 4, pitch: 3, fit: tall ? 2.0 : 3.2, ox: tall ? 0 : 0.1, oy: -0.12 })],
       [1, P({ yaw: 2, pitch: 2, fit: tall ? 2.0 : 3.2, x: 3.4, ox: tall ? 0 : 0.1, oy: -0.12 })]],
     ride: [[0, P(tall ? { yaw: 24, pitch: 7, fit: 1.02, tx: -0.17, ty: 0.3, oy: 0.215 } : { yaw: 24, pitch: 7, fit: 1.6, tx: -0.17, ty: 0.3, ox: 0.235, oy: 0.02 })],
@@ -254,7 +254,7 @@ export async function createStage({ canvas, sections, onReady, reduced = false }
   all.forEach((o) => { o.visible = true; }); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam); await drained(renderer.getContext());
   requestAnimationFrame((t) => { prev = born = t; requestAnimationFrame(frame); onReady?.(); });
 
-  return { get kit() { return kit; }, probe: (p) => climb?.probe(p), bike, setName: (t) => { bike.setName(t); force = 3; }, setPaint: (c) => { bike.setPaint(c); force = 3; },
+  return { get kit() { return kit; }, probe: (p) => climb?.probe(p), bike, setPaint: (c) => { bike.setPaint(c); force = 3; },
     /** A still of the bike on a clear background, for the poster a visitor can keep. */
     still(w, h) {
       const out = document.createElement('canvas'); out.width = w; out.height = h; while (bike.dry(1));

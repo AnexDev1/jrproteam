@@ -22,6 +22,8 @@ export function createHub(ctx, clips) {
       const gap = (2 * Math.PI * 0.339) / (speed * PAWLS), loud = 0.62 - 0.27 * go; if (next < now) next = now + 0.012;
       while (next < now + 0.11) { turn = (turn + 1) % clips.click.length; one(clips.click[turn], next, loud * (0.86 + Math.random() * 0.2), 0.98 + Math.random() * 0.04); next += gap; }
     },
+    /** Silence at once, and forget whatever was playing. */
+    quiet() { next = 0; for (const { g } of [hum, ...chain]) { g.gain.cancelScheduledValues(0); g.gain.setValueAtTime(0, 0); g.gain.value = 0; } },
     shift() { const t = ctx.currentTime; one(clips.shift[0], t, 0.7, 1.05); one(clips.shift[1], t + 0.11, 0.55, 1.1); }, /** A flick of the wheel, so you hear it is on. */
     hello() { let t = ctx.currentTime + 0.05, gap = 0.03; for (let i = 0; i < 14; i++) { one(clips.click[i % clips.click.length], t, 0.5, 1); t += gap; gap *= 1.13; } },
   };

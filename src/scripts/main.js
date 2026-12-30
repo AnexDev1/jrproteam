@@ -86,14 +86,8 @@ if (reel && !reduced) {
   }
 }
 
-/* ---------- sponsor name on the bike ---------- */
-const brand = $('#brand'); let stage;
-if (brand) {
-  brand.addEventListener('input', () => stage?.setName(brand.value.trim().toUpperCase()));
-  $('[data-brand-link]').addEventListener('click', () => { const v = brand.value.trim(); try { v ? sessionStorage.setItem('jr-brand', v) : sessionStorage.removeItem('jr-brand'); } catch {} });
-}
-
-const paint = brand && initPaint(brand, () => stage);
+/* ---------- paint shop ---------- */
+let stage; const paint = initPaint(() => stage);
 
 /* ---------- 3D, after the page is readable ---------- */
 const canvas = $('#stage');
@@ -107,7 +101,7 @@ if (canvas) {
         const [{ createStage }] = await Promise.all([import('../three/stage.js'), document.fonts.load('900 80px "Anybody Variable"', 'JR')]);
         const sections = $$('[data-stage]').map((el) => ({ el, kind: el.dataset.stage, stops: el.dataset.stops?.split(',').map(Number) }));
         stage = await createStage({ canvas, sections, reduced, onReady: () => root.classList.add('has-3d') });
-        if (brand?.value) stage.setName(brand.value.trim().toUpperCase()); paint?.();
+        paint?.();
         canvas.addEventListener('webglcontextlost', off);
         if (import.meta.env.DEV) window.__stage = stage;
       } catch (e) { console.warn('3D unavailable', e); off(); }
@@ -124,7 +118,6 @@ const ride = $('.ride'); if (ride) initRide(ride, () => stage);
 const form = $('.form');
 if (form) {
   const say = $('.form-status', form), msg = form.elements.message;
-  try { const n = sessionStorage.getItem('jr-brand'); if (n && !msg.value) msg.value = form.dataset.bike.replace('{name}', () => n); } catch {}
   form.noValidate = true;
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); say.className = 'form-status';
@@ -133,7 +126,7 @@ if (form) {
     say.textContent = form.dataset.sending; const b = $('button', form); b.disabled = true;
     try {
       const r = await fetch(location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)) });
-      if (!r.ok) throw new Error(r.status); form.reset(); say.textContent = form.dataset.ok; say.classList.add('ok'); try { sessionStorage.removeItem('jr-brand'); } catch {}
+      if (!r.ok) throw new Error(r.status); form.reset(); say.textContent = form.dataset.ok; say.classList.add('ok');
     } catch { say.textContent = form.dataset.bad; say.classList.add('bad'); }
     b.disabled = false;
   });
